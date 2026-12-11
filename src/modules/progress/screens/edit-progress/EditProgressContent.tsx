@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { EntryPhotosSection } from '@/modules/progress/components/EntryPhotosSection';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
 import { useProgressEntryMutations } from '@/modules/progress/hooks/mutations/useProgressEntryMutations';
@@ -19,6 +20,8 @@ interface EditProgressContentProps {
 }
 
 export function EditProgressContent({ projectId, entry, defaultValues }: EditProgressContentProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { data: items, isLoading, error, refetch } = useRecordableItems(projectId, {
     budgetItemId: entry.budgetItem.id,
@@ -76,8 +79,10 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
   );
 }
 
-const styles = StyleSheet.create({
-  loader: { flex: 1 },
-  container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
-  title: { fontSize: fontSize.title, fontWeight: '600' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    loader: { flex: 1 },
+    container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+  });
+}

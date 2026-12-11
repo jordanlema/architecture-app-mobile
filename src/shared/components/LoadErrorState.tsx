@@ -1,7 +1,8 @@
 import { Button, StyleSheet, Text, View } from 'react-native';
 
 import { useIsOnline } from '@/lib/query/useIsOnline';
-import { spacing } from '@/lib/theme';
+import { spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { OFFLINE_MESSAGES } from '@/shared/constants/offline.constants';
 
 interface LoadErrorStateProps {
@@ -13,16 +14,21 @@ interface LoadErrorStateProps {
 // Sin internet no se ofrece "Reintentar": la consulta se repite sola al volver la conexión.
 export function LoadErrorState({ message, onRetry, onBack }: LoadErrorStateProps) {
   const isOnline = useIsOnline();
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
 
   return (
     <View style={styles.container}>
-      <Text>{isOnline ? message : OFFLINE_MESSAGES.required}</Text>
-      {isOnline && <Button title="Reintentar" onPress={onRetry} />}
-      {onBack && <Button title="Volver" onPress={onBack} />}
+      <Text style={styles.message}>{isOnline ? message : OFFLINE_MESSAGES.required}</Text>
+      {isOnline && <Button title="Reintentar" onPress={onRetry} color={colors.primary} />}
+      {onBack && <Button title="Volver" onPress={onBack} color={colors.primary} />}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    container: { flex: 1, padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm },
+    message: { color: colors.text },
+  });
+}

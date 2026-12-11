@@ -1,7 +1,8 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { colors, fontSize, radius, spacing } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 
 export type TextFieldProps = Pick<
   TextInputProps,
@@ -12,18 +13,35 @@ export type TextFieldProps = Pick<
 };
 
 export function TextField({ label, error, ...inputProps }: TextFieldProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
+
   return (
     <View style={styles.field}>
-      <Text>{label}</Text>
-      <TextInput {...inputProps} style={[styles.input, error ? styles.inputError : undefined]} />
+      <Text style={styles.label}>{label}</Text>
+      <TextInput
+        {...inputProps}
+        placeholderTextColor={colors.muted}
+        style={[styles.input, error ? styles.inputError : undefined]}
+      />
       {error && <Text style={styles.error}>{error}</Text>}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  field: { gap: spacing.xs },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md },
-  inputError: { borderColor: colors.danger },
-  error: { color: colors.danger, fontSize: fontSize.caption },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    field: { gap: spacing.xs },
+    label: { color: colors.text },
+    input: {
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+      padding: spacing.md,
+      color: colors.text,
+      backgroundColor: colors.surface,
+    },
+    inputError: { borderColor: colors.danger },
+    error: { color: colors.danger, fontSize: fontSize.caption },
+  });
+}

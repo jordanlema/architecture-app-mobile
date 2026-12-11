@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatDateTime, formatPercent } from '@/lib/format';
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { ProgressBar } from '@/shared/components/ProgressBar';
 import type { ProjectOverview } from '@/modules/projects/interfaces/project-overview.interface';
 
@@ -10,6 +11,7 @@ interface ProjectOverviewDetailsProps {
 }
 
 export function ProjectOverviewDetails({ overview }: ProjectOverviewDetailsProps) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       <View style={styles.row}>
@@ -28,10 +30,12 @@ export function ProjectOverviewDetails({ overview }: ProjectOverviewDetailsProps
   );
 }
 
-const styles = StyleSheet.create({
-  container: { gap: spacing.xs, marginTop: spacing.sm },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  bar: { flex: 1 },
-  percent: { fontWeight: '600', fontSize: fontSize.label },
-  caption: { color: colors.muted, fontSize: fontSize.caption },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    container: { gap: spacing.xs, marginTop: spacing.sm },
+    row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+    bar: { flex: 1 },
+    percent: { fontWeight: '600', fontSize: fontSize.label },
+    caption: { color: colors.muted, fontSize: fontSize.caption },
+  });
+}

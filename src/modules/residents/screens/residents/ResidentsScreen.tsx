@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { ResidentCard } from '@/modules/residents/components/ResidentCard';
 import { useResidents } from '@/modules/residents/hooks/queries/useResidents';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
@@ -9,6 +10,7 @@ import { Fab } from '@/shared/components/Fab';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 
 export function ResidentsScreen() {
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { data: residents, isLoading, isRefetching, error, refetch } = useResidents();
 
@@ -44,11 +46,13 @@ export function ResidentsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  loader: { flex: 1 },
-  screen: { flex: 1 },
-  list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
-  header: { gap: spacing.xs, marginBottom: spacing.sm },
-  title: { fontSize: fontSize.title, fontWeight: '600' },
-  caption: { color: colors.muted },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    loader: { flex: 1 },
+    screen: { flex: 1 },
+    list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
+    header: { gap: spacing.xs, marginBottom: spacing.sm },
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    caption: { color: colors.muted },
+  });
+}

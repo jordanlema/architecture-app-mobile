@@ -1,6 +1,7 @@
 import { ActivityIndicator, Button, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, radius, spacing } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import type { ResidentContact } from '@/modules/residents/interfaces/resident.interface';
 
 interface ResidentSectionProps {
@@ -12,6 +13,8 @@ interface ResidentSectionProps {
 }
 
 export function ResidentSection({ resident, availableResidents, isSaving, onAssign, onRemove }: ResidentSectionProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.title}>Residente</Text>
@@ -38,20 +41,22 @@ export function ResidentSection({ resident, availableResidents, isSaving, onAssi
   );
 }
 
-const styles = StyleSheet.create({
-  section: { gap: spacing.sm, marginTop: spacing.lg },
-  title: { fontSize: fontSize.section, fontWeight: '600' },
-  subtitle: { fontWeight: '600', marginTop: spacing.sm },
-  caption: { color: colors.muted },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    padding: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-  },
-  names: { flex: 1, gap: spacing.xs },
-  name: { fontWeight: '600' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    section: { gap: spacing.sm, marginTop: spacing.lg },
+    title: { fontSize: fontSize.section, fontWeight: '600', color: colors.text },
+    subtitle: { fontWeight: '600', marginTop: spacing.sm, color: colors.text },
+    caption: { color: colors.muted },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
+      padding: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+    },
+    names: { flex: 1, gap: spacing.xs },
+    name: { fontWeight: '600', color: colors.text },
+  });
+}

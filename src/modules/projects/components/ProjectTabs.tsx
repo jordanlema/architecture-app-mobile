@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import type { ProjectTab, ProjectTabKey } from '@/modules/projects/constants/project-tabs.constants';
 
 interface ProjectTabsProps {
@@ -10,6 +11,7 @@ interface ProjectTabsProps {
 }
 
 export function ProjectTabs({ tabs, activeKey, onChange }: ProjectTabsProps) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.row}>
       {tabs.map((tab) => {
@@ -34,12 +36,14 @@ export function ProjectTabs({ tabs, activeKey, onChange }: ProjectTabsProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border },
-  tab: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  tabActive: { borderBottomColor: colors.primary },
-  label: { fontSize: fontSize.body, fontWeight: '500', color: colors.muted },
-  labelActive: { color: colors.primary },
-  labelDisabled: { opacity: 0.5 },
-  soon: { fontSize: fontSize.caption, color: colors.muted },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border },
+    tab: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+    tabActive: { borderBottomColor: colors.primary },
+    label: { fontSize: fontSize.body, fontWeight: '500', color: colors.muted },
+    labelActive: { color: colors.primary },
+    labelDisabled: { opacity: 0.5 },
+    soon: { fontSize: fontSize.caption, color: colors.muted },
+  });
+}

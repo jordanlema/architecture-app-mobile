@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { PhotoThumbnails } from '@/modules/progress/components/PhotoThumbnails';
 import { MAX_PROGRESS_PHOTOS } from '@/modules/progress/constants/progress.constants';
 import { usePhotoPicker } from '@/modules/progress/hooks/usePhotoPicker';
@@ -12,6 +13,7 @@ interface NewPhotosFieldProps {
 }
 
 export function NewPhotosField({ photos, onChange }: NewPhotosFieldProps) {
+  const styles = useThemedStyles(createStyles);
   const pick = usePhotoPicker((picked) => onChange([...photos, ...picked]));
 
   return (
@@ -27,7 +29,9 @@ export function NewPhotosField({ photos, onChange }: NewPhotosFieldProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  field: { gap: spacing.sm },
-  label: { fontSize: fontSize.label, color: colors.muted },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    field: { gap: spacing.sm },
+    label: { fontSize: fontSize.label, color: colors.muted },
+  });
+}

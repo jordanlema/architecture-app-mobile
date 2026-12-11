@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { LoginForm } from '@/modules/auth/components/LoginForm';
 import { useLogin } from '@/modules/auth/hooks/mutations/useLogin';
 
 export function LoginScreen() {
+  const styles = useThemedStyles(createStyles);
   const { mutate, isPending, error } = useLogin();
 
   return (
@@ -16,8 +18,10 @@ export function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
-  title: { fontSize: fontSize.title, fontWeight: '600' },
-  error: { color: colors.danger },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    screen: { flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
+    error: { color: colors.danger },
+  });
+}

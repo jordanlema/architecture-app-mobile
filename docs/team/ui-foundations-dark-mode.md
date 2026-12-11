@@ -126,6 +126,38 @@ Reglas para estos componentes:
 - Accesibilidad: `accessibilityRole`, `accessibilityLabel` en botones con ícono, `accessibilityState={{ disabled, busy }}` y área táctil de 44×44 pt como mínimo (usa `hitSlop` si el elemento es más pequeño).
 - Respeta el tamaño de letra del sistema: no fijes `allowFontScaling={false}`.
 
+
+
+## Implementación actual (esta rama)
+
+- `src/lib/theme/palettes.ts`: tokens semánticos (`ThemeColors`) y tres paletas: `light`, `dark`, `highContrast`. Los valores hex de paleta viven aquí.
+- `src/lib/theme/theme.storage.ts`: persiste la preferencia (`theme_mode`) en SecureStore.
+- `src/lib/theme/theme.store.ts`: store Zustand con `mode`, `isHydrated`, `hydrate()` y `setMode()` (actualiza estado primero y persiste después con `.catch`).
+- `src/lib/theme/use-themed-styles.ts`: `useThemedStyles(factory)` memoriza estilos por paleta.
+- `src/lib/theme/index.ts`: exporta la API pública (`useThemeColors`, `useThemeStore`, `useThemedStyles`, tokens de spacing/radius/fontSize/hitSlop).
+- Layouts (`src/app/_layout.tsx`, `src/app/(app)/_layout.tsx`, `src/app/(app)/(tabs)/_layout.tsx`, `src/app/(auth)/_layout.tsx`): hidratan/aplican tema, fondo y `StatusBar`.
+- `src/modules/profile/components/ThemeSelector.tsx`: selector manual Claro / Oscuro / Alto contraste en Perfil.
+
+### Uso en componentes
+
+```ts
+const styles = useThemedStyles(createStyles);
+
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    card: { backgroundColor: colors.surface, borderColor: colors.border },
+    title: { color: colors.text },
+  });
+}
+```
+
+Si el componente además necesita un color directo (por ejemplo `Button color={...}`), usa `useThemeColors()` junto con `useThemedStyles()`.
+
+### Notas
+
+- La implementación usa store Zustand + SecureStore (preferencia visual), no `useColorScheme()`; el selector manual cumple el modo claro/oscuro/alto contraste pedido.
+- Quedan pendientes de diseño original: componentes base (`Screen`, `AppButton`, etc.), migración completa de literales restantes y selector Sistema/Claro/Oscuro si se desea.
+
 ## PRs esperados (en este orden)
 
 1. **`feat/ui-theme-tokens`**: `palette`, `colors` (claro y oscuro), `typography`, `useTheme` y `createThemedStyles`. Mantén exportados `colors`, `spacing` y `fontSize` mientras haya pantallas que los usen, para que nada se rompa. **Este PR desbloquea a UI 2: ábrelo primero y que sea pequeño.**

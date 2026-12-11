@@ -1,39 +1,53 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { formatItemLabel, formatMoney } from '@/lib/format';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import type { BudgetPreview } from '@/modules/budget/interfaces/budget-preview.interface';
 
 type PreviewCategory = BudgetPreview['categories'][number];
 
 export function BudgetCategoryCard({ category }: { category: PreviewCategory }) {
   const [open, setOpen] = useState(false);
+  const styles = useThemedStyles(createStyles);
 
   return (
-    <View style={{ borderWidth: 1, borderColor: '#ddd', borderRadius: 8, overflow: 'hidden' }}>
-      <Pressable
-        onPress={() => setOpen((v) => !v)}
-        style={{ flexDirection: 'row', justifyContent: 'space-between', padding: 12, backgroundColor: '#f8fafc' }}
-      >
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontWeight: '600' }}>{category.name}</Text>
-          <Text style={{ color: '#64748b', fontSize: 12 }}>{category.items.length} rubros</Text>
+    <View style={styles.card}>
+      <Pressable onPress={() => setOpen((value) => !value)} style={styles.header}>
+        <View style={styles.headerInfo}>
+          <Text style={styles.name}>{category.name}</Text>
+          <Text style={styles.caption}>{category.items.length} rubros</Text>
         </View>
-        <Text style={{ fontWeight: '600' }}>
-          {formatMoney(category.subtotal)} {open ? '▲' : '▼'}
+        <Text style={styles.amount}>
+          {formatMoney(category.subtotal)} {open ? '▴' : '▾'}
         </Text>
       </Pressable>
 
       {open &&
         category.items.map((item, index) => (
-          <View key={index} style={{ padding: 12, borderTopWidth: 1, borderTopColor: '#eee', gap: 2 }}>
-            <Text>{formatItemLabel(item)}</Text>
-            <Text style={{ color: '#64748b', fontSize: 12 }}>
-              {item.quantity} {item.unit} × {formatMoney(item.unitPrice)}
+          <View key={index} style={styles.item}>
+            <Text style={styles.itemName}>{formatItemLabel(item)}</Text>
+            <Text style={styles.caption}>
+              {item.quantity} {item.unit} · {formatMoney(item.unitPrice)}
             </Text>
-            <Text style={{ fontWeight: '600', alignSelf: 'flex-end' }}>{formatMoney(item.total)}</Text>
+            <Text style={styles.itemTotal}>{formatMoney(item.total)}</Text>
           </View>
         ))}
     </View>
   );
+}
+
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    card: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface },
+    header: { flexDirection: 'row', justifyContent: 'space-between', padding: spacing.md, backgroundColor: colors.surface },
+    headerInfo: { flex: 1 },
+    name: { fontWeight: '600', color: colors.text },
+    amount: { fontWeight: '600', color: colors.text },
+    item: { padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, gap: 2 },
+    itemName: { color: colors.text },
+    itemTotal: { fontWeight: '600', alignSelf: 'flex-end', color: colors.text },
+    caption: { color: colors.muted, fontSize: fontSize.caption },
+  });
 }

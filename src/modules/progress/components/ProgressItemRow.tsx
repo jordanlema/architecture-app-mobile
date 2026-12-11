@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { formatItemLabel, formatPercent, formatQuantity } from '@/lib/format';
-import { colors, fontSize, radius, spacing } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { ProgressBar } from '@/shared/components/ProgressBar';
 import type { ProgressSummaryItem } from '@/modules/progress/interfaces/progress-summary.interface';
 
@@ -11,6 +12,7 @@ interface ProgressItemRowProps {
 }
 
 export function ProgressItemRow({ item, onPress }: ProgressItemRowProps) {
+  const styles = useThemedStyles(createStyles);
   const isOver = item.remainingQuantity < 0;
 
   return (
@@ -33,11 +35,13 @@ export function ProgressItemRow({ item, onPress }: ProgressItemRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  row: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, gap: spacing.xs },
-  pressed: { opacity: 0.75 },
-  title: { fontWeight: '600' },
-  figures: { flexDirection: 'row', justifyContent: 'space-between' },
-  caption: { color: colors.muted, fontSize: fontSize.caption },
-  over: { color: colors.danger },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    row: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, gap: spacing.xs },
+    pressed: { opacity: 0.75 },
+    title: { fontWeight: '600', color: colors.text},
+    figures: { flexDirection: 'row', justifyContent: 'space-between' },
+    caption: { color: colors.muted, fontSize: fontSize.caption },
+    over: { color: colors.danger },
+  });
+}

@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, radius } from '@/lib/theme';
+import { radius, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 
 interface ProgressBarProps {
   percent: number;
@@ -10,6 +11,8 @@ const BAR_HEIGHT = 8;
 const FULL_PERCENT = 100;
 
 export function ProgressBar({ percent }: ProgressBarProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   const isOver = percent > FULL_PERCENT;
   const width = `${Math.max(0, Math.min(percent, FULL_PERCENT))}%` as const;
 
@@ -20,7 +23,9 @@ export function ProgressBar({ percent }: ProgressBarProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  track: { height: BAR_HEIGHT, borderRadius: radius.md, backgroundColor: colors.track, overflow: 'hidden' },
-  fill: { height: BAR_HEIGHT },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    track: { height: BAR_HEIGHT, borderRadius: radius.md, backgroundColor: colors.track, overflow: 'hidden' },
+    fill: { height: BAR_HEIGHT },
+  });
+}

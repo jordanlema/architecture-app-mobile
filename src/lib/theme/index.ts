@@ -1,17 +1,7 @@
-export const colors = {
-  primary: '#2563eb',
-  onPrimary: '#ffffff',
-  surface: '#ffffff',
-  danger: '#dc2626',
-  muted: '#64748b',
-  border: '#ddd',
-  track: '#e2e8f0',
-  success: '#16a34a',
-  warningBackground: '#fef3c7',
-  warningText: '#92400e',
-  errorBackground: '#fee2e2',
-  errorText: '#991b1b',
-} as const;
+export { useThemeColors, useThemeStore } from '@/lib/theme/theme.store';
+export { useThemedStyles } from '@/lib/theme/use-themed-styles';
+export { THEMES, THEME_MODE_ORDER, DEFAULT_THEME_MODE } from '@/lib/theme/palettes';
+export type { ThemeColors, ThemeMode } from '@/lib/theme/palettes';
 
 export const spacing = {
   xs: 4,

@@ -2,13 +2,23 @@ import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
+import { useThemeColors } from '@/lib/theme';
 
 // Cada rol ve solo sus pestañas: href null oculta la que no le corresponde.
 export default function TabsLayout() {
   const isArchitect = useSessionStore(selectIsArchitect);
+  const colors = useThemeColors();
 
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        sceneStyle: { backgroundColor: colors.background },
+        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
+      }}
+    >
       <Tabs.Screen
         name="projects-list"
         options={{

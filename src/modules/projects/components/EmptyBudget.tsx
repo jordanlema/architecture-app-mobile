@@ -1,12 +1,14 @@
 import { Button, StyleSheet, Text, View } from 'react-native';
 
-import { colors, fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 
 interface EmptyBudgetProps {
   onLoadBudget?: () => void;
 }
 
 export function EmptyBudget({ onLoadBudget }: EmptyBudgetProps) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Esta obra aún no tiene presupuesto cargado.</Text>
@@ -23,8 +25,10 @@ export function EmptyBudget({ onLoadBudget }: EmptyBudgetProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { gap: spacing.md, paddingVertical: spacing.xxl, alignItems: 'center' },
-  text: { color: colors.muted, textAlign: 'center' },
-  hint: { color: colors.muted, fontSize: fontSize.caption, textAlign: 'center' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    container: { gap: spacing.md, paddingVertical: spacing.xxl, alignItems: 'center' },
+    text: { color: colors.muted, textAlign: 'center' },
+    hint: { color: colors.muted, fontSize: fontSize.caption, textAlign: 'center' },
+  });
+}

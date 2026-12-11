@@ -3,7 +3,8 @@ import { useForm } from 'react-hook-form';
 import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { colors, spacing } from '@/lib/theme';
+import { spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { createProjectSchema } from '@/modules/projects/schemas/create-project.schema';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateProjectPayload } from '@/modules/projects/interfaces/create-project-payload.interface';
@@ -42,6 +43,8 @@ const EMPTY_FORM: CreateProjectForm = {
 };
 
 export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   const { control, handleSubmit } = useForm<CreateProjectForm, unknown, CreateProjectPayload>({
     resolver: zodResolver(createProjectSchema),
     defaultValues: EMPTY_FORM,
@@ -64,6 +67,8 @@ export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) 
   );
 }
 
-const styles = StyleSheet.create({
-  form: { gap: spacing.md },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    form: { gap: spacing.md },
+  });
+}
