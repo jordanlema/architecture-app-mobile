@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
@@ -7,6 +7,8 @@ import { ResidentCard } from '@/modules/residents/components/ResidentCard';
 import { useResidents } from '@/modules/residents/hooks/queries/useResidents';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
 import { Fab } from '@/shared/components/Fab';
+import { EmptyState } from '@/shared/components/EmptyState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 
 export function ResidentsScreen() {
@@ -14,7 +16,7 @@ export function ResidentsScreen() {
   const router = useRouter();
   const { data: residents, isLoading, isRefetching, error, refetch } = useResidents();
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
   if (!residents) {
     return <LoadErrorState message={error?.message ?? 'No se pudieron cargar los residentes.'} onRetry={() => void refetch()} />;
   }
@@ -33,7 +35,7 @@ export function ResidentsScreen() {
             <SavedDataNotice error={error} />
           </View>
         }
-        ListEmptyComponent={<Text style={styles.caption}>Aún no tienes residentes. Crea el primero.</Text>}
+        ListEmptyComponent={<EmptyState message="Aún no tienes residentes. Crea el primero." />}
         renderItem={({ item }) => (
           <ResidentCard
             resident={item}
@@ -48,7 +50,6 @@ export function ResidentsScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     screen: { flex: 1 },
     list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
     header: { gap: spacing.xs, marginBottom: spacing.sm },

@@ -1,10 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { spacing } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { createResidentSchema } from '@/modules/residents/schemas/create-resident.schema';
+import { AppButton } from '@/shared/components/AppButton';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateResidentForm, CreateResidentPayload } from '@/modules/residents/schemas/create-resident.schema';
 
@@ -24,6 +26,7 @@ const FIELDS: {
 ];
 
 export function ResidentForm({ isSaving, onSubmit }: ResidentFormProps) {
+  const styles = useThemedStyles(createStyles);
   const { control, handleSubmit } = useForm<CreateResidentForm, unknown, CreateResidentPayload>({
     resolver: zodResolver(createResidentSchema),
     defaultValues: { fullName: '', email: '', password: '' },
@@ -34,11 +37,13 @@ export function ResidentForm({ isSaving, onSubmit }: ResidentFormProps) {
       {FIELDS.map(({ name, label, inputProps }) => (
         <FormTextField key={name} control={control} name={name} label={label} {...inputProps} />
       ))}
-      {isSaving ? <ActivityIndicator /> : <Button title="Crear residente" onPress={() => void handleSubmit(onSubmit)()} />}
+      <AppButton label="Crear residente" isLoading={isSaving} onPress={() => void handleSubmit(onSubmit)()} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  form: { gap: spacing.md },
-});
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({
+    form: { gap: spacing.md },
+  });
+}

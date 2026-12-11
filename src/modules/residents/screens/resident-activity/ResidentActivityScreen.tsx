@@ -7,6 +7,8 @@ import { ResidentActivityCard } from '@/modules/residents/components/ResidentAct
 import { useResident } from '@/modules/residents/hooks/queries/useResident';
 import { useResidentActivity } from '@/modules/residents/hooks/queries/useResidentActivity';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { EmptyState } from '@/shared/components/EmptyState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { loadNextPage } from '@/shared/utils/load-next-page';
 
 export function ResidentActivityScreen() {
@@ -15,7 +17,7 @@ export function ResidentActivityScreen() {
   const { data: resident } = useResident(residentId);
   const activity = useResidentActivity(residentId);
 
-  if (activity.isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (activity.isLoading) return <LoadingState />;
   if (!activity.data) {
     return (
       <LoadErrorState
@@ -40,7 +42,7 @@ export function ResidentActivityScreen() {
           <Text style={styles.section}>Actividad reciente</Text>
         </View>
       }
-      ListEmptyComponent={<Text style={styles.caption}>Este residente aún no registra avances en tus obras.</Text>}
+      ListEmptyComponent={<EmptyState message="Este residente aún no registra avances en tus obras." />}
       ListFooterComponent={activity.isFetchingNextPage ? <ActivityIndicator /> : undefined}
       renderItem={({ item }) => <ResidentActivityCard activity={item} />}
     />
@@ -49,7 +51,6 @@ export function ResidentActivityScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm },
     header: { gap: spacing.xs, marginBottom: spacing.sm },
     title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
