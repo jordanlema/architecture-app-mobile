@@ -1,10 +1,12 @@
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { formatMoney } from '@/lib/format';
-import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { BudgetCategoryCard } from '@/modules/budget/components/BudgetCategoryCard';
 import type { BudgetPreview } from '@/modules/budget/interfaces/budget-preview.interface';
+import { AppButton } from '@/shared/components/AppButton';
+import { Banner } from '@/shared/components/Banner';
 
 interface BudgetPreviewReviewProps {
   preview: BudgetPreview;
@@ -14,9 +16,9 @@ interface BudgetPreviewReviewProps {
 }
 
 export function BudgetPreviewReview({ preview, isSaving, onConfirm, onCancel }: BudgetPreviewReviewProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const { summary, warnings, categories } = preview;
+  const warningMessage = [`Advertencias (${warnings.length})`, ...warnings.map((warning) => `• ${warning}`)].join('\n');
 
   return (
     <ScrollView contentContainerStyle={styles.review}>
@@ -25,26 +27,15 @@ export function BudgetPreviewReview({ preview, isSaving, onConfirm, onCancel }: 
       <Text style={styles.total}>Total: {formatMoney(summary.total)}</Text>
 
       {warnings.length > 0 && (
-        <View style={styles.warningBox}>
-          <Text style={styles.warningTitle}>Advertencias ({warnings.length})</Text>
-          {warnings.map((warning, index) => (
-            <Text key={index} style={styles.warningText}>• {warning}</Text>
-          ))}
-        </View>
+        <Banner tone="warning" message={warningMessage} />
       )}
 
       {categories.map((category, index) => (
         <BudgetCategoryCard key={index} category={category} />
       ))}
 
-      {isSaving ? (
-        <ActivityIndicator />
-      ) : (
-        <>
-          <Button title="Confirmar y guardar" onPress={onConfirm} />
-          <Button title="Cancelar" color={colors.muted} onPress={onCancel} />
-        </>
-      )}
+      <AppButton label="Confirmar y guardar" isLoading={isSaving} onPress={onConfirm} />
+      <AppButton label="Cancelar" variant="secondary" disabled={isSaving} onPress={onCancel} />
     </ScrollView>
   );
 }
@@ -55,8 +46,5 @@ function createStyles(colors: ThemeColors) {
     title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
     body: { color: colors.text },
     total: { fontSize: fontSize.bodyLg, fontWeight: '700', color: colors.text },
-    warningBox: { backgroundColor: colors.warningBackground, padding: spacing.md, borderRadius: radius.md, gap: spacing.xs },
-    warningTitle: { fontWeight: '600', color: colors.warningText },
-    warningText: { color: colors.warningText, fontSize: fontSize.caption },
   });
 }

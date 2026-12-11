@@ -1,7 +1,8 @@
-import { Button, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
+import { AppButton } from '@/shared/components/AppButton';
 
 interface BudgetFileErrorProps {
   error: Error | null;
@@ -10,7 +11,6 @@ interface BudgetFileErrorProps {
 }
 
 export function BudgetFileError({ error, onPickAnother, onCancel }: BudgetFileErrorProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.screen}>
@@ -20,8 +20,8 @@ export function BudgetFileError({ error, onPickAnother, onCancel }: BudgetFileEr
           <Text style={styles.errorText}>{error.message}</Text>
         </ScrollView>
       )}
-      <Button title="Elegir otro archivo" onPress={onPickAnother} />
-      <Button title="Cancelar" color={colors.muted} onPress={onCancel} />
+      <AppButton label="Elegir otro archivo" onPress={onPickAnother} />
+      <AppButton label="Cancelar" variant="secondary" onPress={onCancel} />
     </View>
   );
 }
