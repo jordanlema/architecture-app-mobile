@@ -2,14 +2,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { toLocalDateString } from '@/lib/calendar-date';
-import { spacing } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { BudgetItemPicker } from '@/modules/progress/components/BudgetItemPicker';
 import { OverBudgetWarning } from '@/modules/progress/components/OverBudgetWarning';
 import { createProgressFormSchema } from '@/modules/progress/schemas/progress-form.schema';
 import { FormDateField } from '@/shared/components/FormDateField';
+import { AppButton } from '@/shared/components/AppButton';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { RecordableItem } from '@/modules/progress/interfaces/recordable-item.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
@@ -27,6 +29,7 @@ interface ProgressFormProps {
 export function ProgressForm({
   items, defaultValues, projectStartDate, submitLabel, isSubmitting, onSubmit, children,
 }: ProgressFormProps) {
+  const styles = useThemedStyles(createStyles);
   const [today] = useState(() => toLocalDateString(new Date()));
   const schema = useMemo(() => createProgressFormSchema({ today, projectStartDate }), [today, projectStartDate]);
   const { control, handleSubmit } = useForm<ProgressFormInput, unknown, ProgressFormValues>({
@@ -60,13 +63,13 @@ export function ProgressForm({
       <FormDateField control={control} name="recordedDate" label="Fecha" minDate={projectStartDate} maxDate={today} />
       <FormTextField control={control} name="notes" label="Nota (opcional)" multiline />
       {children}
-      {isSubmitting
-        ? <ActivityIndicator />
-        : <Button title={submitLabel} onPress={() => void handleSubmit(onSubmit)()} />}
+      <AppButton label={submitLabel} isLoading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  form: { gap: spacing.md },
-});
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({
+    form: { gap: spacing.md },
+  });
+}

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { EntryPhotosSection } from '@/modules/progress/components/EntryPhotosSection';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
@@ -10,6 +10,8 @@ import { usePhotoDraft } from '@/modules/progress/hooks/usePhotoDraft';
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { AppButton } from '@/shared/components/AppButton';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
 import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
@@ -21,7 +23,6 @@ interface EditProgressContentProps {
 }
 
 export function EditProgressContent({ projectId, entry, defaultValues }: EditProgressContentProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { data: items, isLoading, error, refetch } = useRecordableItems(projectId, {
@@ -32,7 +33,7 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
   const { update, deactivate } = useProgressEntryMutations(projectId, entry);
   const photoDraft = usePhotoDraft(entry.photos);
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
 
   if (!items) {
     return (
@@ -74,17 +75,14 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
           onRemoveNew={photoDraft.removeNew}
         />
       </ProgressForm>
-      {deactivate.isPending
-        ? <ActivityIndicator />
-        : <Button title="Anular avance" color={colors.danger} onPress={confirmVoid} />}
-      <Button title="Cancelar" color={colors.muted} onPress={() => router.back()} />
+      <AppButton label="Anular avance" variant="danger" isLoading={deactivate.isPending} onPress={confirmVoid} />
+      <AppButton label="Cancelar" variant="secondary" onPress={() => router.back()} />
     </ScrollView>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
     title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
   });

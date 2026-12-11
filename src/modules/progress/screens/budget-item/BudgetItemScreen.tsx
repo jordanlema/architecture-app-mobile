@@ -9,7 +9,9 @@ import { useBudgetItem } from '@/modules/budget/hooks/queries/useBudgetItem';
 import { ProgressEntryCard } from '@/modules/progress/components/ProgressEntryCard';
 import { useProgressEntries } from '@/modules/progress/hooks/queries/useProgressEntries';
 import { BackButton } from '@/shared/components/BackButton';
+import { EmptyState } from '@/shared/components/EmptyState';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { loadNextPage } from '@/shared/utils/load-next-page';
 
 export function BudgetItemScreen() {
@@ -20,7 +22,7 @@ export function BudgetItemScreen() {
   const { data: item, isLoading, error, refetch } = useBudgetItem(projectId, budgetItemId);
   const entries = useProgressEntries(projectId, filters);
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
 
   if (!item) {
     return (
@@ -53,7 +55,7 @@ export function BudgetItemScreen() {
       ListEmptyComponent={
         entries.isLoading
           ? <ActivityIndicator />
-          : <Text style={styles.caption}>Este rubro aún no tiene avances registrados.</Text>
+          : <EmptyState message="Este rubro aún no tiene avances registrados." />
       }
       ListFooterComponent={entries.isFetchingNextPage ? <ActivityIndicator /> : undefined}
       renderItem={({ item: entry }) => (
@@ -68,7 +70,6 @@ export function BudgetItemScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm },
     header: { gap: spacing.md },
     titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },

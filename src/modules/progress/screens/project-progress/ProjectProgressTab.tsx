@@ -16,6 +16,7 @@ import type { ProgressEntry, ProgressEntryFilters } from '@/modules/progress/int
 import { groupEntriesByDay } from '@/modules/progress/utils/group-entries-by-day';
 import { OFFLINE_MESSAGES } from '@/shared/constants/offline.constants';
 import { loadNextPage } from '@/shared/utils/load-next-page';
+import { EmptyState } from '@/shared/components/EmptyState';
 
 const groupByToday = (entries: ProgressEntry[]) => groupEntriesByDay(entries, new Date());
 
@@ -53,7 +54,7 @@ export function ProjectProgressTab({ projectId }: ProjectProgressTabProps) {
       ListEmptyComponent={
         timeline.isLoading
           ? <ActivityIndicator />
-          : <Text style={styles.caption}>{emptyMessage}</Text>
+          : <EmptyState message={emptyMessage} />
       }
       ListFooterComponent={timeline.isFetchingNextPage ? <ActivityIndicator /> : undefined}
       renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}

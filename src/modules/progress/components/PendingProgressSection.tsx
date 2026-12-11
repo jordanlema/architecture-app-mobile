@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { PendingProgressCard } from '@/modules/progress/components/PendingProgressCard';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
 import type { PendingProgress } from '@/modules/progress/interfaces/pending-progress.interface';
@@ -12,6 +13,8 @@ interface PendingProgressSectionProps {
 
 // Avances guardados en el teléfono que todavía no están en el servidor.
 export function PendingProgressSection({ entries, onDiscard }: PendingProgressSectionProps) {
+  const styles = useThemedStyles(createStyles);
+
   if (entries.length === 0) return null;
 
   const confirmDiscard = (id: string) =>
@@ -32,7 +35,9 @@ export function PendingProgressSection({ entries, onDiscard }: PendingProgressSe
   );
 }
 
-const styles = StyleSheet.create({
-  section: { gap: spacing.sm, marginBottom: spacing.md },
-  title: { fontSize: fontSize.bodyLg, fontWeight: '600' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    section: { gap: spacing.sm, marginBottom: spacing.md },
+    title: { fontSize: fontSize.bodyLg, fontWeight: '600', color: colors.text },
+  });
+}

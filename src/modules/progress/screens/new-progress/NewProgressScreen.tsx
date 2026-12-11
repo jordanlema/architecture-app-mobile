@@ -1,9 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { formatItemLabel } from '@/lib/format';
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { NewPhotosField } from '@/modules/progress/components/NewPhotosField';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
@@ -11,12 +11,13 @@ import { useRegisterProgress } from '@/modules/progress/hooks/mutations/useRegis
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { createEmptyProgressForm } from '@/modules/progress/utils/progress.mapper';
+import { AppButton } from '@/shared/components/AppButton';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import type { LocalPhoto } from '@/lib/media/local-photo.interface';
 import type { ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
 
 export function NewProgressScreen() {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
@@ -26,7 +27,7 @@ export function NewProgressScreen() {
   const { mutate, isPending } = useRegisterProgress(projectId);
   const [photos, setPhotos] = useState<LocalPhoto[]>([]);
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
 
   if (!items) {
     return (
@@ -62,14 +63,13 @@ export function NewProgressScreen() {
           <NewPhotosField photos={photos} onChange={setPhotos} />
         </ProgressForm>
       )}
-      <Button title="Cancelar" color={colors.muted} onPress={() => router.back()} />
+      <AppButton label="Cancelar" variant="secondary" onPress={() => router.back()} />
     </ScrollView>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
     title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
     caption: { color: colors.muted },

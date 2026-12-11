@@ -1,11 +1,13 @@
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet } from 'react-native';
 
-import { spacing } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { CategoryAmountRow } from '@/modules/progress/components/CategoryAmountRow';
 import { FinancialOverview } from '@/modules/progress/components/FinancialOverview';
 import { SummarySection } from '@/modules/progress/components/SummarySection';
 import { useFinancialSummary } from '@/modules/progress/hooks/queries/useFinancialSummary';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 
 interface ProjectSummaryTabProps {
@@ -13,9 +15,10 @@ interface ProjectSummaryTabProps {
 }
 
 export function ProjectSummaryTab({ projectId }: ProjectSummaryTabProps) {
+  const styles = useThemedStyles(createStyles);
   const { data: summary, isLoading, isRefetching, error, refetch } = useFinancialSummary(projectId);
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
   if (!summary) {
     return <LoadErrorState message={error?.message ?? 'No se pudo cargar el resumen.'} onRetry={() => void refetch()} />;
   }
@@ -40,7 +43,8 @@ export function ProjectSummaryTab({ projectId }: ProjectSummaryTabProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  loader: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
-});
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({
+    content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
+  });
+}

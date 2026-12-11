@@ -1,17 +1,17 @@
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { useState } from 'react';
-import { Button, Modal, StyleSheet, Text, View } from 'react-native';
+import { Modal, StyleSheet, Text, View } from 'react-native';
 
 import { toLocalDateString, toLocalNoon } from '@/lib/calendar-date';
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import type { DateFilterPickerProps } from '@/modules/progress/components/DateFilterPicker.types';
+import { AppButton } from '@/shared/components/AppButton';
 
 const toLocalDate = (date?: string) => (date ? toLocalNoon(date) : new Date());
 
 // iOS: calendarios en línea dentro de una hoja, uno por extremo del rango.
 export function DateFilterPicker({ mode, from, to, onApply, onDismiss }: DateFilterPickerProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const [start, setStart] = useState(() => toLocalDate(from));
   const [end, setEnd] = useState(() => toLocalDate(to));
@@ -36,8 +36,8 @@ export function DateFilterPicker({ mode, from, to, onApply, onDismiss }: DateFil
               onValueChange={(_event, date) => setEnd(date)} />
           </>
         )}
-        <Button title="Aplicar" onPress={apply} />
-        <Button title="Cancelar" color={colors.muted} onPress={onDismiss} />
+        <AppButton label="Aplicar" onPress={apply} />
+        <AppButton label="Cancelar" variant="secondary" onPress={onDismiss} />
       </View>
     </Modal>
   );

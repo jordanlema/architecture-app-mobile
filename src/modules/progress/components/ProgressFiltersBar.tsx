@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 
-import { spacing } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { DateFilterChip } from '@/modules/progress/components/DateFilterChip';
 import { ChipSelect } from '@/shared/components/ChipSelect';
 import type { ProgressEntryFilters } from '@/modules/progress/interfaces/progress-entry.interface';
@@ -13,6 +14,8 @@ interface ProgressFiltersBarProps {
 }
 
 export function ProgressFiltersBar({ filters, options, onChange }: ProgressFiltersBarProps) {
+  const styles = useThemedStyles(createStyles);
+
   // Con una categoría elegida, el filtro de rubro ofrece solo los rubros de esa categoría.
   const budgetItems = options.budgetItems.filter(
     (item) => !filters.categoryId || item.categoryId === filters.categoryId,
@@ -45,6 +48,8 @@ export function ProgressFiltersBar({ filters, options, onChange }: ProgressFilte
   );
 }
 
-const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingVertical: spacing.sm },
-});
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({
+    row: { gap: spacing.sm, paddingVertical: spacing.sm },
+  });
+}

@@ -1,9 +1,11 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { formatDateTime, formatQuantity } from '@/lib/format';
-import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import type { PendingProgress } from '@/modules/progress/interfaces/pending-progress.interface';
+import { AppButton } from '@/shared/components/AppButton';
+import { Card } from '@/shared/components/Card';
 
 interface PendingProgressCardProps {
   entry: PendingProgress;
@@ -11,39 +13,31 @@ interface PendingProgressCardProps {
 }
 
 export function PendingProgressCard({ entry, onDiscard }: PendingProgressCardProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const isFailed = entry.status === 'failed';
 
   return (
-    <View style={[styles.card, isFailed && styles.failedCard]}>
-      <Text style={styles.title}>{entry.itemLabel}</Text>
-      <Text style={styles.body}>Cantidad: {formatQuantity(entry.payload.quantity)}</Text>
-      <Text style={styles.caption}>{formatDateTime(entry.payload.recordedAt)}</Text>
-      {isFailed ? (
-        <>
-          <Text style={styles.error}>No se pudo registrar: {entry.errorMessage}</Text>
-          <Button title="Descartar" color={colors.danger} onPress={() => onDiscard(entry.id)} />
-        </>
-      ) : (
-        <Text style={styles.caption}>Esperando conexión para enviarse.</Text>
-      )}
-    </View>
+    <Card>
+      <View style={styles.content}>
+        <Text style={styles.title}>{entry.itemLabel}</Text>
+        <Text style={styles.body}>Cantidad: {formatQuantity(entry.payload.quantity)}</Text>
+        <Text style={styles.caption}>{formatDateTime(entry.payload.recordedAt)}</Text>
+        {isFailed ? (
+          <>
+            <Text style={styles.error}>No se pudo registrar: {entry.errorMessage}</Text>
+            <AppButton label="Descartar" variant="danger" onPress={() => onDiscard(entry.id)} />
+          </>
+        ) : (
+          <Text style={styles.caption}>Esperando conexión para enviarse.</Text>
+        )}
+      </View>
+    </Card>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    card: {
-      padding: spacing.md,
-      borderWidth: 1,
-      borderStyle: 'dashed',
-      borderColor: colors.muted,
-      borderRadius: radius.md,
-      gap: spacing.xs,
-      backgroundColor: colors.surface,
-    },
-    failedCard: { borderStyle: 'solid', borderColor: colors.danger, backgroundColor: colors.errorBackground },
+    content: { gap: spacing.xs },
     title: { fontWeight: '600', color: colors.text },
     body: { color: colors.text },
     caption: { color: colors.muted, fontSize: fontSize.caption },
