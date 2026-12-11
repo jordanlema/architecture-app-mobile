@@ -2,12 +2,12 @@ import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { useState } from 'react';
 import { Button, Modal, StyleSheet, Text, View } from 'react-native';
 
+import { toLocalDateString, toLocalNoon } from '@/lib/calendar-date';
 import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
-import { toLocalDateString } from '@/modules/progress/utils/progress-date';
 import type { DateFilterPickerProps } from '@/modules/progress/components/DateFilterPicker.types';
 
-const toLocalDate = (date?: string) => (date ? new Date(`${date}T12:00:00`) : new Date());
+const toLocalDate = (date?: string) => (date ? toLocalNoon(date) : new Date());
 
 // iOS: calendarios en línea dentro de una hoja, uno por extremo del rango.
 export function DateFilterPicker({ mode, from, to, onApply, onDismiss }: DateFilterPickerProps) {

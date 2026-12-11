@@ -1,14 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
 
+import { toLocalDateString } from '@/lib/calendar-date';
 import { spacing } from '@/lib/theme';
 import { BudgetItemPicker } from '@/modules/progress/components/BudgetItemPicker';
 import { OverBudgetWarning } from '@/modules/progress/components/OverBudgetWarning';
 import { createProgressFormSchema } from '@/modules/progress/schemas/progress-form.schema';
-import { toLocalDateString } from '@/modules/progress/utils/progress-date';
+import { FormDateField } from '@/shared/components/FormDateField';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { RecordableItem } from '@/modules/progress/interfaces/recordable-item.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
@@ -26,10 +27,8 @@ interface ProgressFormProps {
 export function ProgressForm({
   items, defaultValues, projectStartDate, submitLabel, isSubmitting, onSubmit, children,
 }: ProgressFormProps) {
-  const schema = useMemo(
-    () => createProgressFormSchema({ today: toLocalDateString(new Date()), projectStartDate }),
-    [projectStartDate],
-  );
+  const [today] = useState(() => toLocalDateString(new Date()));
+  const schema = useMemo(() => createProgressFormSchema({ today, projectStartDate }), [today, projectStartDate]);
   const { control, handleSubmit } = useForm<ProgressFormInput, unknown, ProgressFormValues>({
     resolver: zodResolver(schema),
     defaultValues,
@@ -58,7 +57,7 @@ export function ProgressForm({
       {showWarning && selectedItem && (
         <OverBudgetWarning remainingQuantity={selectedItem.remainingQuantity} unit={selectedItem.unit} />
       )}
-      <FormTextField control={control} name="recordedDate" label="Fecha" placeholder="AAAA-MM-DD" autoCapitalize="none" />
+      <FormDateField control={control} name="recordedDate" label="Fecha" minDate={projectStartDate} maxDate={today} />
       <FormTextField control={control} name="notes" label="Nota (opcional)" multiline />
       {children}
       {isSubmitting

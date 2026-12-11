@@ -1,3 +1,4 @@
+import { toLocalDateString } from '@/lib/calendar-date';
 import type { Coordinates } from '@/lib/location';
 import type { PhotoChanges } from '@/modules/progress/interfaces/photo-changes.interface';
 import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
@@ -6,7 +7,7 @@ import type {
   UpdateProgressPayload,
 } from '@/modules/progress/interfaces/progress-payload.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
-import { toLocalDateString, toRecordedAt } from '@/modules/progress/utils/progress-date';
+import { toRecordedAt } from '@/modules/progress/utils/progress-date';
 
 export function createEmptyProgressForm(now: Date): ProgressFormInput {
   return { budgetItemId: '', quantity: '', recordedDate: toLocalDateString(now), notes: '' };

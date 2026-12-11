@@ -1,5 +1,6 @@
+import { toLocalDateString } from '@/lib/calendar-date';
+import { addDays } from '@/modules/progress/utils/progress-date';
 import type { ProgressDaySection, ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
-import { addDays, toLocalDateString } from '@/modules/progress/utils/progress-date';
 
 function dayTitle(day: string, now: Date): string {
   if (day === toLocalDateString(now)) return 'Hoy';

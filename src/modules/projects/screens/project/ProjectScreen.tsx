@@ -2,13 +2,13 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { toLocalDateString } from '@/lib/calendar-date';
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
 import { spacing } from '@/lib/theme';
 import { ProjectNotStartedNotice } from '@/modules/progress/components/ProjectNotStartedNotice';
 import { useProgressSummary } from '@/modules/progress/hooks/queries/useProgressSummary';
 import { ProjectProgressTab } from '@/modules/progress/screens/project-progress/ProjectProgressTab';
 import { ProjectSummaryTab } from '@/modules/progress/screens/project-summary/ProjectSummaryTab';
-import { toLocalDateString } from '@/modules/progress/utils/progress-date';
 import { ProjectHeader } from '@/modules/projects/components/ProjectHeader';
 import { ProjectTabs } from '@/modules/projects/components/ProjectTabs';
 import { useProjectTabs } from '@/modules/projects/hooks/useProjectTabs';

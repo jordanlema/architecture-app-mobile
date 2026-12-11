@@ -6,6 +6,7 @@ import type { TextInputProps } from 'react-native';
 import { spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { createProjectSchema } from '@/modules/projects/schemas/create-project.schema';
+import { FormDateField } from '@/shared/components/FormDateField';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateProjectPayload } from '@/modules/projects/interfaces/create-project-payload.interface';
 import type { CreateProjectForm } from '@/modules/projects/schemas/create-project.schema';
@@ -19,16 +20,13 @@ interface ProjectFormProps {
 const FIELDS: {
   name: keyof CreateProjectForm;
   label: string;
+  isDate?: boolean;
   inputProps?: Pick<TextInputProps, 'placeholder' | 'keyboardType' | 'autoCapitalize'>;
 }[] = [
   { name: 'name', label: 'Nombre de obra' },
   { name: 'location', label: 'Ubicación' },
   { name: 'client', label: 'Contratante' },
-  {
-    name: 'startDate',
-    label: 'Fecha de inicio',
-    inputProps: { placeholder: 'AAAA-MM-DD (ej. 2027-01-15)', autoCapitalize: 'none' },
-  },
+  { name: 'startDate', label: 'Fecha de inicio', isDate: true },
   { name: 'durationDays', label: 'Plazo en días', inputProps: { keyboardType: 'number-pad' } },
   { name: 'totalBudget', label: 'Presupuesto total (USD)', inputProps: { keyboardType: 'decimal-pad' } },
 ];
@@ -52,8 +50,9 @@ export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) 
 
   return (
     <View style={styles.form}>
-      {FIELDS.map(({ name, label, inputProps }) => (
-        <FormTextField key={name} control={control} name={name} label={label} autoCapitalize="sentences" {...inputProps} />
+      {FIELDS.map(({ name, label, isDate, inputProps }) => (isDate
+        ? <FormDateField key={name} control={control} name={name} label={label} />
+        : <FormTextField key={name} control={control} name={name} label={label} autoCapitalize="sentences" {...inputProps} />
       ))}
       {isSaving ? (
         <ActivityIndicator />
