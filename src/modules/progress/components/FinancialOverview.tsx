@@ -1,9 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { formatMoney, formatPercent } from '@/lib/format';
-import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
-import { ProgressBar } from '@/shared/components/ProgressBar';
+import { BudgetProgress } from '@/modules/budget/components/BudgetProgress';
 
 interface FinancialOverviewProps {
   budgetedAmount: number;
@@ -15,32 +14,11 @@ export function FinancialOverview({ budgetedAmount, executedAmount, executedPerc
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
-      <View style={styles.row}>
-        <Amount label="Presupuestado" value={formatMoney(budgetedAmount)} />
-        <Amount label="Ejecutado" value={formatMoney(executedAmount)} />
-      </View>
-      <ProgressBar percent={executedPercent} />
-      <Text style={styles.caption}>{formatPercent(executedPercent)} del presupuesto ejecutado</Text>
+      <BudgetProgress total={budgetedAmount} spent={executedAmount} percent={executedPercent} />
     </View>
   );
 }
 
-function Amount({ label, value }: { label: string; value: string }) {
-  const styles = useThemedStyles(createStyles);
-  return (
-    <View style={styles.amount}>
-      <Text style={styles.caption}>{label}</Text>
-      <Text style={styles.value}>{value}</Text>
-    </View>
-  );
-}
-
-function createStyles(colors: ThemeColors) {
-  return StyleSheet.create({
-    container: { gap: spacing.sm },
-    row: { flexDirection: 'row', gap: spacing.md },
-    amount: { flex: 1, gap: spacing.xs },
-    value: { fontSize: fontSize.title, fontWeight: '700', color: colors.text },
-    caption: { color: colors.muted, fontSize: fontSize.label },
-  });
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({ container: { gap: spacing.sm } });
 }
