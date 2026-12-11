@@ -19,7 +19,12 @@ export const progressSummaryCategorySchema = z.object({
 });
 
 export const progressSummarySchema = z.object({
-  project: z.object({ name: z.string(), location: z.string() }),
+  project: z.object({
+    name: z.string(),
+    location: z.string(),
+    // Opcional: una copia guardada o un servidor anterior pueden no traerla; sin ella no se valida el inicio.
+    startDate: z.iso.date().optional(),
+  }),
   categories: z.array(progressSummaryCategorySchema),
 });
 

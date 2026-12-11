@@ -8,6 +8,7 @@ import type { ThemeColors } from '@/lib/theme';
 import { NewPhotosField } from '@/modules/progress/components/NewPhotosField';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
 import { useRegisterProgress } from '@/modules/progress/hooks/mutations/useRegisterProgress';
+import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { createEmptyProgressForm } from '@/modules/progress/utils/progress.mapper';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
@@ -20,6 +21,7 @@ export function NewProgressScreen() {
   const router = useRouter();
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
   const { data: items, isLoading, error, refetch } = useRecordableItems(projectId);
+  const projectStartDate = useProjectStartDate(projectId);
   const [defaultValues] = useState(() => createEmptyProgressForm(new Date()));
   const { mutate, isPending } = useRegisterProgress(projectId);
   const [photos, setPhotos] = useState<LocalPhoto[]>([]);
@@ -52,6 +54,7 @@ export function NewProgressScreen() {
         <ProgressForm
           items={items}
           defaultValues={defaultValues}
+          projectStartDate={projectStartDate}
           submitLabel="Registrar avance"
           isSubmitting={isPending}
           onSubmit={submit}

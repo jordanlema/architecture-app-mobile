@@ -4,9 +4,11 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
 import { spacing } from '@/lib/theme';
+import { ProjectNotStartedNotice } from '@/modules/progress/components/ProjectNotStartedNotice';
 import { useProgressSummary } from '@/modules/progress/hooks/queries/useProgressSummary';
 import { ProjectProgressTab } from '@/modules/progress/screens/project-progress/ProjectProgressTab';
 import { ProjectSummaryTab } from '@/modules/progress/screens/project-summary/ProjectSummaryTab';
+import { toLocalDateString } from '@/modules/progress/utils/progress-date';
 import { ProjectHeader } from '@/modules/projects/components/ProjectHeader';
 import { ProjectTabs } from '@/modules/projects/components/ProjectTabs';
 import { useProjectTabs } from '@/modules/projects/hooks/useProjectTabs';
@@ -36,6 +38,10 @@ export function ProjectScreen() {
     );
   }
 
+  const { startDate } = summary.project;
+  const hasStarted = !startDate || startDate <= toLocalDateString(new Date());
+  const canRecordProgress = hasStarted && summary.categories.length > 0;
+
   return (
     <View style={styles.screen}>
       <View style={styles.fixed}>
@@ -47,6 +53,7 @@ export function ProjectScreen() {
         />
         <ProjectTabs tabs={tabs} activeKey={activeTab} onChange={setActiveTab} />
         <SavedDataNotice error={error} />
+        {!hasStarted && startDate && <ProjectNotStartedNotice startDate={startDate} />}
       </View>
       {activeTab === 'budget' && (
         <ProjectBudgetTab
@@ -58,7 +65,7 @@ export function ProjectScreen() {
       )}
       {activeTab === 'progress' && <ProjectProgressTab projectId={projectId} />}
       {activeTab === 'summary' && <ProjectSummaryTab projectId={projectId} />}
-      {summary.categories.length > 0 && (
+      {canRecordProgress && (
         <Fab label="+ Avance" onPress={() => router.push(`/projects/${projectId}/progress/new`)} />
       )}
     </View>

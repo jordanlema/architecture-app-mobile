@@ -7,6 +7,7 @@ import { EntryPhotosSection } from '@/modules/progress/components/EntryPhotosSec
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
 import { useProgressEntryMutations } from '@/modules/progress/hooks/mutations/useProgressEntryMutations';
 import { usePhotoDraft } from '@/modules/progress/hooks/usePhotoDraft';
+import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
@@ -27,6 +28,7 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
     budgetItemId: entry.budgetItem.id,
     excludeProgressId: entry.id,
   });
+  const projectStartDate = useProjectStartDate(projectId);
   const { update, deactivate } = useProgressEntryMutations(projectId, entry);
   const photoDraft = usePhotoDraft(entry.photos);
 
@@ -58,6 +60,7 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
       <ProgressForm
         items={items}
         defaultValues={defaultValues}
+        projectStartDate={projectStartDate}
         submitLabel="Guardar cambios"
         isSubmitting={update.isPending}
         onSubmit={submit}

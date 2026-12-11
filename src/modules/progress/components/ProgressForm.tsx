@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
@@ -6,7 +7,8 @@ import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
 import { spacing } from '@/lib/theme';
 import { BudgetItemPicker } from '@/modules/progress/components/BudgetItemPicker';
 import { OverBudgetWarning } from '@/modules/progress/components/OverBudgetWarning';
-import { progressFormSchema } from '@/modules/progress/schemas/progress-form.schema';
+import { createProgressFormSchema } from '@/modules/progress/schemas/progress-form.schema';
+import { toLocalDateString } from '@/modules/progress/utils/progress-date';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { RecordableItem } from '@/modules/progress/interfaces/recordable-item.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
@@ -14,6 +16,7 @@ import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/s
 interface ProgressFormProps {
   items: RecordableItem[];
   defaultValues: ProgressFormInput;
+  projectStartDate?: string;
   submitLabel: string;
   isSubmitting: boolean;
   onSubmit: (values: ProgressFormValues) => void;
@@ -21,10 +24,14 @@ interface ProgressFormProps {
 }
 
 export function ProgressForm({
-  items, defaultValues, submitLabel, isSubmitting, onSubmit, children,
+  items, defaultValues, projectStartDate, submitLabel, isSubmitting, onSubmit, children,
 }: ProgressFormProps) {
+  const schema = useMemo(
+    () => createProgressFormSchema({ today: toLocalDateString(new Date()), projectStartDate }),
+    [projectStartDate],
+  );
   const { control, handleSubmit } = useForm<ProgressFormInput, unknown, ProgressFormValues>({
-    resolver: zodResolver(progressFormSchema),
+    resolver: zodResolver(schema),
     defaultValues,
   });
   const [budgetItemId, quantityText] = useWatch({ control, name: ['budgetItemId', 'quantity'] });

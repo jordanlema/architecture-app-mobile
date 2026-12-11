@@ -7,6 +7,12 @@ export const LOCATION_REQUIRED_MESSAGES: Record<MissingLocationStatus, string> =
   unavailable: 'No se pudo obtener la ubicación. Activa el GPS e intenta de nuevo.',
 };
 
+// Las mismas reglas que valida el backend al recibir el avance.
+export const PROGRESS_DATE_MESSAGES = {
+  inFuture: 'La fecha del avance no puede estar en el futuro',
+  beforeProjectStart: 'La fecha del avance no puede ser anterior al inicio de la obra',
+} as const;
+
 export const NO_SESSION_MESSAGE = 'Tu sesión terminó. Inicia sesión de nuevo para registrar el avance.';
 
 // Debe coincidir con MAX_PHOTOS_PER_ENTRY del backend.
