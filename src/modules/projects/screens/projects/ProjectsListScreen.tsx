@@ -1,8 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { spacing } from '@/lib/theme';
 import { ProjectListContent } from '@/modules/projects/components/ProjectListContent';
 import { ProjectsHeader } from '@/modules/projects/components/ProjectsHeader';
 import { StatusTabs } from '@/modules/projects/components/StatusTabs';
@@ -10,7 +8,9 @@ import { useProjectOverviews } from '@/modules/projects/hooks/queries/useProject
 import { useProjects } from '@/modules/projects/hooks/queries/useProjects';
 import type { ProjectStatus } from '@/modules/projects/interfaces/project.interface';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
+import { Screen } from '@/shared/components/Screen';
 
 export function ProjectsListScreen() {
   const router = useRouter();
@@ -24,11 +24,10 @@ export function ProjectsListScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <Screen variant="full">
       <ProjectsHeader onNewProject={() => router.push('/projects/new')} />
       <StatusTabs value={status} onChange={setStatus} />
-
-      {isLoading && <ActivityIndicator style={styles.loader} />}
+      {isLoading && <LoadingState />}
       {!isLoading && !projects && (
         <LoadErrorState message={error?.message ?? 'No se pudieron cargar tus obras.'} onRetry={refresh} />
       )}
@@ -45,11 +44,6 @@ export function ProjectsListScreen() {
           />
         </>
       )}
-    </View>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, paddingTop: spacing.screenTop, paddingHorizontal: spacing.lg, gap: spacing.sm },
-  loader: { flex: 1 },
-});

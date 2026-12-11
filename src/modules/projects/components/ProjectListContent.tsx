@@ -1,8 +1,9 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
-import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { ProjectCard } from '@/modules/projects/components/ProjectCard';
+import { EmptyState } from '@/shared/components/EmptyState';
 import type { ProjectListItem } from '@/modules/projects/interfaces/project-list.interface';
 import type { ProjectOverviewIndex } from '@/modules/projects/interfaces/project-overview.interface';
 import type { ProjectStatus } from '@/modules/projects/interfaces/project.interface';
@@ -16,7 +17,7 @@ interface ProjectListContentProps {
   onOpenProject: (id: string) => void;
 }
 
-const emptyMessages: Record<ProjectStatus, string> = {
+const EMPTY_MESSAGES: Record<ProjectStatus, string> = {
   in_progress: 'No tienes obras en progreso.',
   completed: 'Aún no hay obras finalizadas.',
 };
@@ -36,7 +37,7 @@ export function ProjectListContent({
       keyExtractor={(project) => project.id}
       contentContainerStyle={styles.list}
       ItemSeparatorComponent={() => <View style={styles.separator} />}
-      ListEmptyComponent={<Text style={styles.empty}>{emptyMessages[status]}</Text>}
+      ListEmptyComponent={<EmptyState message={EMPTY_MESSAGES[status]} />}
       refreshing={isRefreshing}
       onRefresh={onRefresh}
       renderItem={({ item }) => <ProjectCard item={item} overview={overviews?.[item.id]} onPress={onOpenProject} />}
@@ -44,10 +45,9 @@ export function ProjectListContent({
   );
 }
 
-function createStyles(colors: ThemeColors) {
+function createStyles(_colors: ThemeColors) {
   return StyleSheet.create({
     list: { paddingBottom: spacing.lg },
     separator: { height: spacing.sm },
-    empty: { color: colors.muted, textAlign: 'center', marginTop: spacing.xxl, fontSize: fontSize.body },
   });
 }

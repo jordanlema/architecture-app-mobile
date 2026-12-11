@@ -7,6 +7,7 @@ import type { ThemeColors } from '@/lib/theme';
 import { ProjectForm } from '@/modules/projects/components/ProjectForm';
 import { useCreateProject } from '@/modules/projects/hooks/mutations/useCreateProject';
 import type { CreateProjectPayload } from '@/modules/projects/interfaces/create-project-payload.interface';
+import { Screen } from '@/shared/components/Screen';
 
 export function NewProjectScreen() {
   const styles = useThemedStyles(createStyles);
@@ -22,18 +23,20 @@ export function NewProjectScreen() {
     });
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Nuevo proyecto</Text>
-      <ProjectForm isSaving={isPending} onSubmit={create} onCancel={() => router.back()} />
-      {error && <Text style={styles.error}>{error.message}</Text>}
-    </ScrollView>
+    <Screen variant="full">
+      <ScrollView contentContainerStyle={styles.inner} keyboardShouldPersistTaps="handled">
+        <Text style={styles.title}>Nuevo proyecto</Text>
+        <ProjectForm isSaving={isPending} onSubmit={create} onCancel={() => router.back()} />
+        {error && <Text style={styles.error}>{error.message}</Text>}
+      </ScrollView>
+    </Screen>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
-    error: { color: colors.danger },
+    inner: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
+    error: { color: colors.danger, fontSize: fontSize.body },
   });
 }

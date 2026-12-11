@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatMoney } from '@/lib/format';
-import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { budgetDiffersFromContract } from '@/modules/projects/utils/budget-mismatch';
+import { Banner } from '@/shared/components/Banner';
 import type { ProjectDetail } from '@/modules/projects/interfaces/project-detail.interface';
 
 interface ProjectContractDetailsProps {
@@ -23,12 +24,10 @@ export function ProjectContractDetails({ project }: ProjectContractDetailsProps)
       <Text style={styles.body}>Monto contratado: {formatMoney(project.totalBudget)}</Text>
       {budget.hasBudget && <Text style={styles.body}>Presupuesto cargado: {formatMoney(budget.total)}</Text>}
       {budgetDiffersFromContract(project) && (
-        <View style={styles.warning}>
-          <Text style={styles.warningText}>
-            El total del presupuesto ({formatMoney(budget.total)}) no coincide con el monto
-            contratado ({formatMoney(project.totalBudget)}).
-          </Text>
-        </View>
+        <Banner
+          tone="warning"
+          message={`El total del presupuesto (${formatMoney(budget.total)}) no coincide con el monto contratado (${formatMoney(project.totalBudget)}).`}
+        />
       )}
     </View>
   );
@@ -39,7 +38,5 @@ function createStyles(colors: ThemeColors) {
     section: { gap: spacing.sm },
     title: { fontSize: fontSize.section, fontWeight: '600', color: colors.text },
     body: { color: colors.text },
-    warning: { backgroundColor: colors.warningBackground, padding: spacing.md, borderRadius: radius.md },
-    warningText: { color: colors.warningText },
   });
 }

@@ -1,19 +1,23 @@
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { AssignedProjectList } from '@/modules/projects/components/AssignedProjectList';
 import { useAssignedProjects } from '@/modules/projects/hooks/queries/useAssignedProjects';
 import { usePreloadProjectsOffline } from '@/modules/progress/hooks/usePreloadProjectsOffline';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
+import { Screen } from '@/shared/components/Screen';
 
 export function AssignedProjectsScreen() {
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { data: projects, isLoading, isRefetching, error, refetch } = useAssignedProjects();
   usePreloadProjectsOffline(projects);
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
 
   if (!projects) {
     return (
@@ -22,21 +26,24 @@ export function AssignedProjectsScreen() {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Obras asignadas</Text>
-      <SavedDataNotice error={error} />
+    <Screen variant="full">
+      <View style={styles.header}>
+        <Text style={styles.title}>Obras asignadas</Text>
+        <SavedDataNotice error={error} />
+      </View>
       <AssignedProjectList
         projects={projects}
         isRefreshing={isRefetching}
         onRefresh={() => void refetch()}
         onOpenProject={(id) => router.push(`/projects/${id}`)}
       />
-    </View>
+    </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  loader: { flex: 1 },
-  container: { flex: 1, padding: spacing.lg, paddingTop: spacing.screenTop },
-  title: { fontSize: fontSize.title, fontWeight: '600' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    header: { paddingHorizontal: spacing.lg, paddingTop: spacing.screenTop, paddingBottom: spacing.sm, gap: spacing.xs },
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
+  });
+}

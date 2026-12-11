@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { useBudgetMutations } from '@/modules/budget/hooks/mutations/useBudgetMutations';
 import { ProjectContractDetails } from '@/modules/projects/components/ProjectContractDetails';
@@ -9,11 +9,13 @@ import { ResidentSection } from '@/modules/projects/components/ResidentSection';
 import { useProjectResident } from '@/modules/projects/hooks/mutations/useProjectResident';
 import { useProjectDetail } from '@/modules/projects/hooks/queries/useProjectDetail';
 import { useAvailableResidents } from '@/modules/residents/hooks/queries/useAvailableResidents';
+import { AppButton } from '@/shared/components/AppButton';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { LoadingState } from '@/shared/components/LoadingState';
+import { Screen } from '@/shared/components/Screen';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
 
 export function ProjectInfoScreen() {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
@@ -22,7 +24,7 @@ export function ProjectInfoScreen() {
   const resident = useProjectResident(projectId);
   const { data: availableResidents = [] } = useAvailableResidents();
 
-  if (isLoading) return <ActivityIndicator style={styles.loader} />;
+  if (isLoading) return <LoadingState />;
 
   if (!project) {
     return (
@@ -43,27 +45,33 @@ export function ProjectInfoScreen() {
     });
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>{project.name}</Text>
-      <ProjectContractDetails project={project} />
-      <ResidentSection
-        resident={project.resident}
-        availableResidents={availableResidents.filter(({ id }) => id !== project.resident?.id)}
-        isSaving={resident.isSaving}
-        onAssign={resident.assign}
-        onRemove={resident.remove}
-      />
-      {project.budget.hasBudget && (isDeleting
-        ? <ActivityIndicator />
-        : <Button title="Eliminar presupuesto" color={colors.danger} onPress={confirmDelete} />)}
-    </ScrollView>
+    <Screen variant="full">
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>{project.name}</Text>
+        <ProjectContractDetails project={project} />
+        <ResidentSection
+          resident={project.resident}
+          availableResidents={availableResidents.filter(({ id }) => id !== project.resident?.id)}
+          isSaving={resident.isSaving}
+          onAssign={resident.assign}
+          onRemove={resident.remove}
+        />
+        {project.budget.hasBudget && (
+          <AppButton
+            label="Eliminar presupuesto"
+            variant="danger"
+            isLoading={isDeleting}
+            onPress={confirmDelete}
+          />
+        )}
+      </ScrollView>
+    </Screen>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    loader: { flex: 1 },
     container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.lg },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
   });
 }

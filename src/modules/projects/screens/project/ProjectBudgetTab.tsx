@@ -2,7 +2,8 @@ import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet } from 'react-native';
 
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
-import { spacing } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { pickBudgetFile } from '@/modules/budget/utils/pick-budget-file';
 import { CategoryProgressCard } from '@/modules/progress/components/CategoryProgressCard';
 import { EmptyBudget } from '@/modules/projects/components/EmptyBudget';
@@ -16,6 +17,7 @@ interface ProjectBudgetTabProps {
 }
 
 export function ProjectBudgetTab({ projectId, categories, isRefreshing, onRefresh }: ProjectBudgetTabProps) {
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const isArchitect = useSessionStore(selectIsArchitect);
 
@@ -44,6 +46,8 @@ export function ProjectBudgetTab({ projectId, categories, isRefreshing, onRefres
   );
 }
 
-const styles = StyleSheet.create({
-  list: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
-});
+function createStyles(_colors: ThemeColors) {
+  return StyleSheet.create({
+    list: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
+  });
+}

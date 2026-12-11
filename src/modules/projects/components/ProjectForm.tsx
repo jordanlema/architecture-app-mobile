@@ -1,12 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { createProjectSchema } from '@/modules/projects/schemas/create-project.schema';
 import { FormDateField } from '@/shared/components/FormDateField';
+import { AppButton } from '@/shared/components/AppButton';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateProjectPayload } from '@/modules/projects/interfaces/create-project-payload.interface';
 import type { CreateProjectForm } from '@/modules/projects/schemas/create-project.schema';
@@ -41,7 +42,6 @@ const EMPTY_FORM: CreateProjectForm = {
 };
 
 export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const { control, handleSubmit } = useForm<CreateProjectForm, unknown, CreateProjectPayload>({
     resolver: zodResolver(createProjectSchema),
@@ -54,19 +54,17 @@ export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) 
         ? <FormDateField key={name} control={control} name={name} label={label} />
         : <FormTextField key={name} control={control} name={name} label={label} autoCapitalize="sentences" {...inputProps} />
       ))}
-      {isSaving ? (
-        <ActivityIndicator />
-      ) : (
-        <>
-          <Button title="Crear proyecto" onPress={() => void handleSubmit(onSubmit)()} />
-          <Button title="Cancelar" color={colors.muted} onPress={onCancel} />
-        </>
-      )}
+      <AppButton
+        label="Crear proyecto"
+        isLoading={isSaving}
+        onPress={() => void handleSubmit(onSubmit)()}
+      />
+      <AppButton label="Cancelar" variant="secondary" disabled={isSaving} onPress={onCancel} />
     </View>
   );
 }
 
-function createStyles(colors: ThemeColors) {
+function createStyles(_colors: ThemeColors) {
   return StyleSheet.create({
     form: { gap: spacing.md },
   });
