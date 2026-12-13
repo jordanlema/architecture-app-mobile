@@ -21,13 +21,13 @@ export function LoginForm({ isSubmitting, onSubmit }: LoginFormProps) {
 
   return (
     <View style={styles.form}>
-      <FormTextField control={control} name="email" label="Correo" keyboardType="email-address" autoCapitalize="none" />
-      <FormTextField control={control} name="password" label="Contraseña" secureTextEntry autoCapitalize="none" />
-      <PrimaryButton label="Iniciar sesión" isLoading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()} />
+      <FormTextField control={control} name="email" label="Correo" keyboardType="email-address" autoCapitalize="none" size="large" />
+      <FormTextField control={control} name="password" label="Contraseña" secureTextEntry autoCapitalize="none" size="large" />
+      <PrimaryButton label="Iniciar sesión" isLoading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()} size="large" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  form: { gap: spacing.md },
+  form: { gap: spacing.lg },
 });
