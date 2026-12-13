@@ -65,7 +65,7 @@ export function ProjectScreen() {
       )}
       {activeTab === 'progress' && <ProjectProgressTab projectId={projectId} />}
       {activeTab === 'summary' && <ProjectSummaryTab projectId={projectId} />}
-      {canRecordProgress && (
+      {isArchitect && canRecordProgress && (
         <Fab label="+ Avance" onPress={() => router.push(`/projects/${projectId}/progress/new`)} />
       )}
     </View>

@@ -18,6 +18,10 @@ export const progressEntrySchema = z.object({
   latitude: z.number().nullable(),
   longitude: z.number().nullable(),
   photos: z.array(progressPhotoSchema),
+  status: z.enum(['pending', 'returned', 'approved', 'voided']).optional(),
+  version: z.number().int().positive().optional(),
+  observation: z.string().nullable().optional(),
+  changeReason: z.string().nullable().optional(),
 });
 
 export const progressEntryResponseSchema = z.object({ data: progressEntrySchema });
