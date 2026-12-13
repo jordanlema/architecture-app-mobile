@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/lib/theme';
 import { loginFormSchema } from '@/modules/auth/schemas/login.schema';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { LoginForm as LoginFormValues, LoginPayload } from '@/modules/auth/schemas/login.schema';
+import { PrimaryButton } from '@/shared/components/PrimaryButton';
 
 interface LoginFormProps {
   isSubmitting: boolean;
@@ -22,7 +23,7 @@ export function LoginForm({ isSubmitting, onSubmit }: LoginFormProps) {
     <View style={styles.form}>
       <FormTextField control={control} name="email" label="Correo" keyboardType="email-address" autoCapitalize="none" />
       <FormTextField control={control} name="password" label="Contraseña" secureTextEntry autoCapitalize="none" />
-      {isSubmitting ? <ActivityIndicator /> : <Button title="Entrar" onPress={() => void handleSubmit(onSubmit)()} />}
+      <PrimaryButton label="Iniciar sesión" isLoading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()} />
     </View>
   );
 }

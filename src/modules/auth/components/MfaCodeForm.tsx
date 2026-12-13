@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { spacing } from '@/lib/theme';
 import { mfaCodeSchema } from '@/modules/auth/schemas/mfa-code.schema';
 import type { MfaCodeForm as MfaCodeFormValues, MfaCodePayload } from '@/modules/auth/schemas/mfa-code.schema';
 import { FormTextField } from '@/shared/components/FormTextField';
+import { PrimaryButton } from '@/shared/components/PrimaryButton';
 
 interface MfaCodeFormProps {
   isSubmitting: boolean;
@@ -28,7 +29,7 @@ export function MfaCodeForm({ isSubmitting, onSubmit }: MfaCodeFormProps) {
         maxLength={6}
         autoCapitalize="none"
       />
-      {isSubmitting ? <ActivityIndicator /> : <Button title="Verificar" onPress={() => void handleSubmit(onSubmit)()} />}
+      <PrimaryButton label="Verificar código" isLoading={isSubmitting} onPress={() => void handleSubmit(onSubmit)()} />
     </View>
   );
 }
