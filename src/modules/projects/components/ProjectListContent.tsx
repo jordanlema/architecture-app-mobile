@@ -46,8 +46,8 @@ export function ProjectListContent({
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    list: { paddingBottom: spacing.lg },
-    separator: { height: spacing.sm },
+    list: { paddingBottom: spacing.xl },
+    separator: { height: spacing.md },
     empty: { color: colors.muted, textAlign: 'center', marginTop: spacing.xxl, fontSize: fontSize.body },
   });
 }

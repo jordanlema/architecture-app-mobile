@@ -2,7 +2,7 @@ import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
-import { useThemeColors } from '@/lib/theme';
+import { fontSize, spacing, useThemeColors } from '@/lib/theme';
 
 // Cada rol ve solo sus pestañas: href null oculta la que no le corresponde.
 export default function TabsLayout() {
@@ -14,7 +14,15 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.background },
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
+          paddingTop: spacing.xs,
+          paddingBottom: spacing.xs,
+        },
+        tabBarItemStyle: { paddingVertical: spacing.xs },
+        tabBarLabelStyle: { fontSize: fontSize.caption, fontWeight: '500' },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
       }}

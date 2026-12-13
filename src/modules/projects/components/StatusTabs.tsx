@@ -46,9 +46,9 @@ function createStyles(colors: ThemeColors) {
       marginVertical: spacing.md,
     },
     tab: {
-      minHeight: 44,
+      minHeight: 48,
       paddingHorizontal: spacing.md,
-      borderRadius: radius.md,
+      borderRadius: radius.sm,
       borderWidth: 1,
       justifyContent: 'center',
       alignItems: 'center',
@@ -58,8 +58,8 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.primary,
     },
     tabInactive: {
-      backgroundColor: colors.surface,
-      borderColor: colors.border,
+      backgroundColor: 'transparent',
+      borderColor: 'transparent',
     },
     label: {
       fontSize: fontSize.body,

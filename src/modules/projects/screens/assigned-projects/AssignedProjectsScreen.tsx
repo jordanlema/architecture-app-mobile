@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, spacing } from '@/lib/theme';
+import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { AssignedProjectList } from '@/modules/projects/components/AssignedProjectList';
 import { useAssignedProjects } from '@/modules/projects/hooks/queries/useAssignedProjects';
 import { usePreloadProjectsOffline } from '@/modules/progress/hooks/usePreloadProjectsOffline';
@@ -9,6 +10,7 @@ import { LoadErrorState } from '@/shared/components/LoadErrorState';
 import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 
 export function AssignedProjectsScreen() {
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { data: projects, isLoading, isRefetching, error, refetch } = useAssignedProjects();
   usePreloadProjectsOffline(projects);
@@ -35,8 +37,10 @@ export function AssignedProjectsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  loader: { flex: 1 },
-  container: { flex: 1, padding: spacing.lg, paddingTop: spacing.screenTop },
-  title: { fontSize: fontSize.title, fontWeight: '600' },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    loader: { flex: 1 },
+    container: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.xl },
+    title: { color: colors.text, fontSize: fontSize.section, fontWeight: '700', marginBottom: spacing.sm },
+  });
+}

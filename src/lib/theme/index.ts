@@ -17,6 +17,7 @@ export const spacing = {
 export const radius = {
   sm: 6,
   md: 8,
+  lg: 12,
 } as const;
 
 export const fontSize = {

@@ -50,6 +50,6 @@ export function ProjectsListScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, paddingTop: spacing.screenTop, paddingHorizontal: spacing.lg, gap: spacing.sm },
+  screen: { flex: 1, paddingTop: spacing.xl, paddingHorizontal: spacing.lg, gap: spacing.sm },
   loader: { flex: 1 },
 });

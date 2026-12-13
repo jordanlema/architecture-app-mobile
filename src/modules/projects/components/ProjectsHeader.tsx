@@ -40,7 +40,7 @@ function createStyles(colors: ThemeColors) {
       gap: spacing.sm,
     },
     title: {
-      fontSize: fontSize.title,
+      fontSize: fontSize.section,
       fontWeight: '700',
       flexShrink: 1,
       color: colors.text,
@@ -52,10 +52,10 @@ function createStyles(colors: ThemeColors) {
       marginLeft: 'auto',
     },
     btnPrimary: {
-      minHeight: 44,
+      minHeight: 48,
       backgroundColor: colors.primary,
       paddingHorizontal: spacing.md,
-      borderRadius: radius.sm,
+      borderRadius: radius.md,
       justifyContent: 'center',
       alignItems: 'center',
     },

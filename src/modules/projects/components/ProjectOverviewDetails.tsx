@@ -8,15 +8,16 @@ import type { ProjectOverview } from '@/modules/projects/interfaces/project-over
 
 interface ProjectOverviewDetailsProps {
   overview: ProjectOverview;
+  progressTone: 'active' | 'complete';
 }
 
-export function ProjectOverviewDetails({ overview }: ProjectOverviewDetailsProps) {
+export function ProjectOverviewDetails({ overview, progressTone }: ProjectOverviewDetailsProps) {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={styles.bar}>
-          <ProgressBar percent={overview.progressPercent} />
+          <ProgressBar percent={overview.progressPercent} tone={progressTone} />
         </View>
         <Text style={styles.percent}>{formatPercent(overview.progressPercent)}</Text>
       </View>
