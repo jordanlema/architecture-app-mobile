@@ -42,5 +42,5 @@ export function ProjectSummaryTab({ projectId }: ProjectSummaryTabProps) {
 
 const styles = StyleSheet.create({
   loader: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
+  content: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
 });

@@ -24,7 +24,7 @@ export function ProgressItemRow({ item, onPress }: ProgressItemRowProps) {
       <Text style={styles.title}>
         {formatItemLabel(item)}
       </Text>
-      <ProgressBar percent={item.progressPercent} />
+      <ProgressBar percent={item.progressPercent} tone={item.remainingQuantity <= 0 ? 'complete' : 'active'} />
       <View style={styles.figures}>
         <Text style={styles.caption}>
           {formatQuantity(item.executedQuantity)} / {formatQuantity(item.plannedQuantity)} {item.unit}
@@ -37,8 +37,8 @@ export function ProgressItemRow({ item, onPress }: ProgressItemRowProps) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    row: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, gap: spacing.xs },
-    pressed: { opacity: 0.75 },
+    row: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, gap: spacing.sm, backgroundColor: colors.surface },
+    pressed: { opacity: 0.88 },
     title: { fontWeight: '600', color: colors.text},
     figures: { flexDirection: 'row', justifyContent: 'space-between' },
     caption: { color: colors.muted, fontSize: fontSize.caption },

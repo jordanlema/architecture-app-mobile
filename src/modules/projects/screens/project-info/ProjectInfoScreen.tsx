@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { useBudgetMutations } from '@/modules/budget/hooks/mutations/useBudgetMutations';
 import { ProjectContractDetails } from '@/modules/projects/components/ProjectContractDetails';
@@ -44,7 +44,9 @@ export function ProjectInfoScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>{project.name}</Text>
+      <View style={styles.header}>
+        <Text style={styles.title}>{project.name}</Text>
+      </View>
       <ProjectContractDetails project={project} />
       <ResidentSection
         resident={project.resident}
@@ -54,8 +56,10 @@ export function ProjectInfoScreen() {
         onRemove={resident.remove}
       />
       {project.budget.hasBudget && (isDeleting
-        ? <ActivityIndicator />
-        : <Button title="Eliminar presupuesto" color={colors.danger} onPress={confirmDelete} />)}
+        ? <ActivityIndicator color={colors.danger} />
+        : <Pressable onPress={confirmDelete} accessibilityRole="button" style={styles.dangerButton}>
+            <Text style={styles.dangerLabel}>Eliminar presupuesto</Text>
+          </Pressable>)}
     </ScrollView>
   );
 }
@@ -63,7 +67,10 @@ export function ProjectInfoScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     loader: { flex: 1 },
-    container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.lg },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    container: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xxxl, gap: spacing.md },
+    header: { minHeight: 48, justifyContent: 'center' },
+    title: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
+    dangerButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.errorBackground },
+    dangerLabel: { color: colors.errorText, fontSize: fontSize.label, fontWeight: '600' },
   });
 }

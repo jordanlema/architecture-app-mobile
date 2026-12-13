@@ -45,5 +45,5 @@ export function ProjectBudgetTab({ projectId, categories, isRefreshing, onRefres
 }
 
 const styles = StyleSheet.create({
-  list: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
+  list: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
 });

@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatMoney, formatPercent } from '@/lib/format';
-import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { ProgressBar } from '@/shared/components/ProgressBar';
 
@@ -37,10 +37,10 @@ function Amount({ label, value }: { label: string; value: string }) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    container: { gap: spacing.sm },
+    container: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.primary },
     row: { flexDirection: 'row', gap: spacing.md },
     amount: { flex: 1, gap: spacing.xs },
-    value: { fontSize: fontSize.title, fontWeight: '700', color: colors.text },
-    caption: { color: colors.muted, fontSize: fontSize.label },
+    value: { fontSize: fontSize.title, fontWeight: '700', color: colors.onPrimary },
+    caption: { color: colors.onPrimary, fontSize: fontSize.label, opacity: 0.86 },
   });
 }

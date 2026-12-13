@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatMoney, formatPercent } from '@/lib/format';
-import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { ProgressBar } from '@/shared/components/ProgressBar';
 import type { FinancialCategory } from '@/modules/progress/interfaces/financial-summary.interface';
@@ -28,7 +28,14 @@ export function CategoryAmountRow({ category }: CategoryAmountRowProps) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    row: { gap: spacing.xs },
+    row: {
+      gap: spacing.xs,
+      padding: spacing.md,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      backgroundColor: colors.surface,
+    },
     titleRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
     name: { flex: 1, fontWeight: '600', color: colors.text},
     percent: { fontWeight: '600' },

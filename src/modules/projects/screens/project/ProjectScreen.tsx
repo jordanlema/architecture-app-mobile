@@ -75,5 +75,5 @@ export function ProjectScreen() {
 const styles = StyleSheet.create({
   loader: { flex: 1 },
   screen: { flex: 1 },
-  fixed: { paddingTop: spacing.screenTop, paddingHorizontal: spacing.lg, gap: spacing.xs },
+  fixed: { paddingTop: spacing.xl, paddingHorizontal: spacing.lg, gap: spacing.xs },
 });

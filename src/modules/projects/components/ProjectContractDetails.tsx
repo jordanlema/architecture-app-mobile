@@ -36,7 +36,7 @@ export function ProjectContractDetails({ project }: ProjectContractDetailsProps)
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    section: { gap: spacing.sm },
+    section: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     title: { fontSize: fontSize.section, fontWeight: '600', color: colors.text },
     body: { color: colors.text },
     warning: { backgroundColor: colors.warningBackground, padding: spacing.md, borderRadius: radius.md },

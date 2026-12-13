@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { Pressable, StyleSheet } from 'react-native';
 
-import { fontSize, hitSlop, useThemedStyles } from '@/lib/theme';
+import { hitSlop, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 
 interface BackButtonProps {
@@ -8,17 +9,24 @@ interface BackButtonProps {
 }
 
 export function BackButton({ onPress }: BackButtonProps) {
+  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
 
   return (
-    <Pressable onPress={onPress} hitSlop={hitSlop} accessibilityRole="button" accessibilityLabel="Volver">
-      <Text style={styles.icon}>‹</Text>
+    <Pressable
+      onPress={onPress}
+      hitSlop={hitSlop}
+      accessibilityRole="button"
+      accessibilityLabel="Volver"
+      style={styles.button}
+    >
+      <SymbolView name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }} tintColor={colors.primary} size={20} />
     </Pressable>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    icon: { fontSize: fontSize.title * 1.5, lineHeight: fontSize.title * 1.3, color: colors.primary },
+    button: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   });
 }

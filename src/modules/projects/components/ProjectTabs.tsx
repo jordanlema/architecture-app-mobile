@@ -39,7 +39,7 @@ export function ProjectTabs({ tabs, activeKey, onChange }: ProjectTabsProps) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border },
-    tab: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+    tab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
     tabActive: { borderBottomColor: colors.primary },
     label: { fontSize: fontSize.body, fontWeight: '500', color: colors.muted },
     labelActive: { color: colors.primary },
