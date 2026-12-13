@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/lib/theme';
+import { useSessionStore } from '@/lib/session';
 import { ProjectListContent } from '@/modules/projects/components/ProjectListContent';
 import { ProjectsHeader } from '@/modules/projects/components/ProjectsHeader';
 import { StatusTabs } from '@/modules/projects/components/StatusTabs';
@@ -15,17 +16,29 @@ import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 export function ProjectsListScreen() {
   const router = useRouter();
   const [status, setStatus] = useState<ProjectStatus>('in_progress');
-  const { data: projects, isLoading, isRefetching, error, refetch } = useProjects(status);
+  const { data: inProgressProjects, isLoading: isLoadingInProgress, isRefetching: isRefreshingInProgress, error: inProgressError, refetch: refetchInProgress } = useProjects('in_progress');
+  const { data: completedProjects, isLoading: isLoadingCompleted, isRefetching: isRefreshingCompleted, error: completedError, refetch: refetchCompleted } = useProjects('completed');
   const { data: overviews, refetch: refetchOverviews } = useProjectOverviews();
+  const fullName = useSessionStore((state) => state.session?.fullName ?? '');
+  const projects = status === 'in_progress' ? inProgressProjects : completedProjects;
+  const isLoading = status === 'in_progress' ? isLoadingInProgress : isLoadingCompleted;
+  const isRefetching = status === 'in_progress' ? isRefreshingInProgress : isRefreshingCompleted;
+  const error = status === 'in_progress' ? inProgressError : completedError;
 
   const refresh = () => {
-    void refetch();
+    void refetchInProgress();
+    void refetchCompleted();
     void refetchOverviews();
   };
 
   return (
     <View style={styles.screen}>
-      <ProjectsHeader onNewProject={() => router.push('/projects/new')} />
+      <ProjectsHeader
+        userName={fullName}
+        inProgressCount={inProgressProjects?.length ?? 0}
+        completedCount={completedProjects?.length ?? 0}
+        onNewProject={() => router.push('/projects/new')}
+      />
       <StatusTabs value={status} onChange={setStatus} />
 
       {isLoading && <ActivityIndicator style={styles.loader} />}
