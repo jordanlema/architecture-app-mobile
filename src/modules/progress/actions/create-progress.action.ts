@@ -15,7 +15,7 @@ export async function createProgressAction(
 ): Promise<MessageResponse> {
   const formData = toProgressFormData({ ...payload }, photoUris);
   const response = await api.post<unknown>(`/projects/${projectId}/progress`, formData, {
-    headers: MULTIPART_HEADERS,
+    headers: { ...MULTIPART_HEADERS, 'Idempotency-Key': payload.id },
     timeout: PROGRESS_REQUEST_TIMEOUT_MS,
   });
   return parseResponse(
