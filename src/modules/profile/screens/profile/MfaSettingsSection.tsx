@@ -8,7 +8,7 @@ import { useMfaStatus } from '@/modules/auth/hooks/queries/useMfaStatus';
 import { disableMfaSchema, enableMfaSchema } from '@/modules/auth/schemas/mfa-settings.schema';
 import { TextField } from '@/shared/components/TextField';
 
-export function MfaSettings() {
+export function MfaSettingsSection() {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const status = useMfaStatus();

@@ -7,7 +7,7 @@ import type { ThemeColors } from '@/lib/theme';
 import { ProfileDetails } from '@/modules/profile/components/ProfileDetails';
 import { ThemeSelector } from '@/modules/profile/components/ThemeSelector';
 import { AccessibilitySettings } from '@/modules/profile/components/AccessibilitySettings';
-import { MfaSettings } from '@/modules/profile/components/MfaSettings';
+import { MfaSettingsSection } from '@/modules/profile/screens/profile/MfaSettingsSection';
 import { useProfile } from '@/modules/profile/hooks/useProfile';
 import { usePendingProgress } from '@/modules/progress/hooks/queries/usePendingProgress';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
@@ -42,7 +42,7 @@ export function ProfileScreen() {
       <ProfileDetails fullName={fullName} email={email} roleLabels={roleLabels} />
       <ThemeSelector />
       <AccessibilitySettings />
-      <MfaSettings />
+      <MfaSettingsSection />
       <Button title="Cerrar sesión" color={colors.danger} onPress={confirmLogout} />
     </ScrollView>
   );
