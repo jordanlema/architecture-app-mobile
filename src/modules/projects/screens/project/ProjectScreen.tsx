@@ -10,6 +10,7 @@ import { ProjectIncidentsTab } from '@/modules/incidents/screens/ProjectIncident
 import { useProgressSummary } from '@/modules/progress/hooks/queries/useProgressSummary';
 import { ProjectProgressTab } from '@/modules/progress/screens/project-progress/ProjectProgressTab';
 import { ProjectSummaryTab } from '@/modules/progress/screens/project-summary/ProjectSummaryTab';
+import { ProjectExpensesTab } from '@/modules/expenses/screens/ProjectExpensesTab';
 import { ProjectHeader } from '@/modules/projects/components/ProjectHeader';
 import { ProjectTabs } from '@/modules/projects/components/ProjectTabs';
 import { useProjectTabs } from '@/modules/projects/hooks/useProjectTabs';
@@ -66,12 +67,16 @@ export function ProjectScreen() {
       )}
       {activeTab === 'progress' && <ProjectProgressTab projectId={projectId} />}
       {activeTab === 'incidents' && <ProjectIncidentsTab projectId={projectId} />}
+      {activeTab === 'expenses' && <ProjectExpensesTab projectId={projectId} />}
       {activeTab === 'summary' && <ProjectSummaryTab projectId={projectId} />}
       {isArchitect && canRecordProgress && (
         <Fab label="+ Avance" onPress={() => router.push(`/projects/${projectId}/progress/new`)} />
       )}
       {activeTab === 'incidents' && (
         <Fab label="+ Imprevisto" onPress={() => router.push(`/projects/${projectId}/incidents/new`)} />
+      )}
+      {activeTab === 'expenses' && (
+        <Fab label="+ Gasto" onPress={() => router.push(`/projects/${projectId}/expenses/new`)} />
       )}
     </View>
   );
