@@ -14,6 +14,8 @@ export const progressKeys = {
     [...project(userId, projectId), 'recordable-items', query] as const,
   entry: (userId: string | null, projectId: string, progressId: string) =>
     [...project(userId, projectId), 'entry', progressId] as const,
+  history: (userId: string | null, projectId: string, progressId: string) =>
+    [...project(userId, projectId), 'history', progressId] as const,
   pending: (userId: string | null) => [...all, userId, 'pending'] as const,
   entries: (userId: string | null, projectId: string, filters: object) =>
     [...entryLists(userId, projectId), filters] as const,

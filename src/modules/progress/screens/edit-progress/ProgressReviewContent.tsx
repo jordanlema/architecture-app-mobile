@@ -7,6 +7,7 @@ import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry
 import { useReviewProgress } from '@/modules/progress/hooks/mutations/useReviewProgress';
 import { useApiImageSource } from '@/lib/api/useApiImageSource';
 import { PhotoThumbnails } from '@/modules/progress/components/PhotoThumbnails';
+import { ProgressHistorySection } from '@/modules/progress/components/ProgressHistorySection';
 import { BackButton } from '@/shared/components/BackButton';
 
 interface ProgressReviewContentProps {
@@ -41,6 +42,7 @@ export function ProgressReviewContent({ projectId, entry, canReview, onBack }: P
           photos={entry.photos.map((photo) => ({ key: photo.id, source: toSource(photo.url) }))}
         />
       )}
+      <ProgressHistorySection projectId={projectId} progressId={entry.id} />
       {canReview && isPending && (
         <View style={styles.reviewBox}>
           <Text style={styles.label}>Observaciones de revisión</Text>
