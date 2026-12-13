@@ -1,9 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { formatItemLabel } from '@/lib/format';
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { NewPhotosField } from '@/modules/progress/components/NewPhotosField';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
@@ -11,12 +11,12 @@ import { useRegisterProgress } from '@/modules/progress/hooks/mutations/useRegis
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { createEmptyProgressForm } from '@/modules/progress/utils/progress.mapper';
+import { BackButton } from '@/shared/components/BackButton';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
 import type { LocalPhoto } from '@/lib/media/local-photo.interface';
 import type { ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
 
 export function NewProgressScreen() {
-  const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
@@ -47,7 +47,10 @@ export function NewProgressScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Registrar avance</Text>
+      <View style={styles.header}>
+        <BackButton onPress={() => router.back()} />
+        <Text style={styles.title}>Registrar avance</Text>
+      </View>
       {items.length === 0 ? (
         <Text style={styles.caption}>La obra aún no tiene presupuesto cargado.</Text>
       ) : (
@@ -62,7 +65,9 @@ export function NewProgressScreen() {
           <NewPhotosField photos={photos} onChange={setPhotos} />
         </ProgressForm>
       )}
-      <Button title="Cancelar" color={colors.muted} onPress={() => router.back()} />
+      <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.cancel}>
+        <Text style={styles.cancelLabel}>Cancelar</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -70,8 +75,11 @@ export function NewProgressScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     loader: { flex: 1 },
-    container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    container: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl, gap: spacing.md },
+    header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+    title: { flex: 1, fontSize: fontSize.section, fontWeight: '700', color: colors.text },
     caption: { color: colors.muted },
+    cancel: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface },
+    cancelLabel: { color: colors.text, fontSize: fontSize.label, fontWeight: '500' },
   });
 }

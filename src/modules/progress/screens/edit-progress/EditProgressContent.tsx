@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { EntryPhotosSection } from '@/modules/progress/components/EntryPhotosSection';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
@@ -10,6 +10,7 @@ import { usePhotoDraft } from '@/modules/progress/hooks/usePhotoDraft';
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { BackButton } from '@/shared/components/BackButton';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
 import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
 import type { ProgressFormInput, ProgressFormValues } from '@/modules/progress/schemas/progress-form.schema';
@@ -56,7 +57,10 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
 
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Editar avance</Text>
+      <View style={styles.header}>
+        <BackButton onPress={() => router.back()} />
+        <Text style={styles.title}>Editar avance</Text>
+      </View>
       <ProgressForm
         items={items}
         defaultValues={defaultValues}
@@ -74,10 +78,16 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
           onRemoveNew={photoDraft.removeNew}
         />
       </ProgressForm>
-      {deactivate.isPending
-        ? <ActivityIndicator />
-        : <Button title="Anular avance" color={colors.danger} onPress={confirmVoid} />}
-      <Button title="Cancelar" color={colors.muted} onPress={() => router.back()} />
+      {deactivate.isPending ? (
+        <ActivityIndicator color={colors.danger} />
+      ) : (
+        <Pressable onPress={confirmVoid} accessibilityRole="button" style={styles.dangerButton}>
+          <Text style={styles.dangerLabel}>Anular avance</Text>
+        </Pressable>
+      )}
+      <Pressable onPress={() => router.back()} accessibilityRole="button" style={styles.cancelButton}>
+        <Text style={styles.cancelLabel}>Cancelar</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -85,7 +95,12 @@ export function EditProgressContent({ projectId, entry, defaultValues }: EditPro
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     loader: { flex: 1 },
-    container: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.md },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    container: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl, gap: spacing.md },
+    header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+    title: { flex: 1, fontSize: fontSize.section, fontWeight: '700', color: colors.text },
+    dangerButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.errorBackground },
+    dangerLabel: { color: colors.errorText, fontSize: fontSize.label, fontWeight: '600' },
+    cancelButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface },
+    cancelLabel: { color: colors.text, fontSize: fontSize.label, fontWeight: '500' },
   });
 }

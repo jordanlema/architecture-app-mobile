@@ -2,10 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { toLocalDateString } from '@/lib/calendar-date';
-import { spacing } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { BudgetItemPicker } from '@/modules/progress/components/BudgetItemPicker';
 import { OverBudgetWarning } from '@/modules/progress/components/OverBudgetWarning';
 import { createProgressFormSchema } from '@/modules/progress/schemas/progress-form.schema';
@@ -27,6 +28,8 @@ interface ProgressFormProps {
 export function ProgressForm({
   items, defaultValues, projectStartDate, submitLabel, isSubmitting, onSubmit, children,
 }: ProgressFormProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   const [today] = useState(() => toLocalDateString(new Date()));
   const schema = useMemo(() => createProgressFormSchema({ today, projectStartDate }), [today, projectStartDate]);
   const { control, handleSubmit } = useForm<ProgressFormInput, unknown, ProgressFormValues>({
@@ -60,13 +63,21 @@ export function ProgressForm({
       <FormDateField control={control} name="recordedDate" label="Fecha" minDate={projectStartDate} maxDate={today} />
       <FormTextField control={control} name="notes" label="Nota (opcional)" multiline />
       {children}
-      {isSubmitting
-        ? <ActivityIndicator />
-        : <Button title={submitLabel} onPress={() => void handleSubmit(onSubmit)()} />}
+      {isSubmitting ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : (
+        <Pressable onPress={() => void handleSubmit(onSubmit)()} accessibilityRole="button" style={styles.submit}>
+          <Text style={styles.submitLabel}>{submitLabel}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  form: { gap: spacing.md },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    form: { gap: spacing.md },
+    submit: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.primary },
+    submitLabel: { color: colors.onPrimary, fontSize: fontSize.label, fontWeight: '600' },
+  });
+}

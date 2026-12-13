@@ -55,11 +55,11 @@ export function BudgetItemPicker({ items, value, onChange, error }: BudgetItemPi
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     field: { gap: spacing.xs },
-    label: { color: colors.text },
-    box: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md, backgroundColor: colors.surface },
+    label: { color: colors.text, fontSize: fontSize.caption, fontWeight: '500' },
+    box: { minHeight: 48, justifyContent: 'center', borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.md, backgroundColor: colors.surface },
     boxError: { borderColor: colors.danger },
     list: { maxHeight: LIST_MAX_HEIGHT, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface },
-    option: { padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
+    option: { minHeight: 48, justifyContent: 'center', padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
     value: { color: colors.text },
     error: { color: colors.danger, fontSize: fontSize.caption },
   });

@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { spacing } from '@/lib/theme';
 import { DateFilterChip } from '@/modules/progress/components/DateFilterChip';
@@ -19,32 +19,41 @@ export function ProgressFiltersBar({ filters, options, onChange }: ProgressFilte
   );
 
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-      <DateFilterChip from={filters.from} to={filters.to} onChange={(range) => onChange({ ...filters, ...range })} />
-      <ChipSelect
-        placeholder="Categoría"
-        options={options.categories.map((category) => ({ value: category.id, label: category.name }))}
-        value={filters.categoryId}
-        onChange={(categoryId) => onChange({ ...filters, categoryId, budgetItemId: undefined })}
-      />
-      <ChipSelect
-        placeholder="Rubro"
-        options={budgetItems.map((item) => ({ value: item.id, label: item.description }))}
-        value={filters.budgetItemId}
-        onChange={(budgetItemId) => onChange({ ...filters, budgetItemId })}
-      />
-      {options.authors && (
+    <View style={styles.filters}>
+      <View style={styles.filter}>
+        <DateFilterChip from={filters.from} to={filters.to} onChange={(range) => onChange({ ...filters, ...range })} />
+      </View>
+      <View style={styles.filter}>
         <ChipSelect
-          placeholder="Registrado por"
-          options={options.authors.map((author) => ({ value: author.id, label: author.fullName }))}
-          value={filters.recordedById}
-          onChange={(recordedById) => onChange({ ...filters, recordedById })}
+          placeholder="Categoría"
+          options={options.categories.map((category) => ({ value: category.id, label: category.name }))}
+          value={filters.categoryId}
+          onChange={(categoryId) => onChange({ ...filters, categoryId, budgetItemId: undefined })}
         />
+      </View>
+      <View style={styles.filter}>
+        <ChipSelect
+          placeholder="Rubro"
+          options={budgetItems.map((item) => ({ value: item.id, label: item.description }))}
+          value={filters.budgetItemId}
+          onChange={(budgetItemId) => onChange({ ...filters, budgetItemId })}
+        />
+      </View>
+      {options.authors && (
+        <View style={styles.filter}>
+          <ChipSelect
+            placeholder="Registrado por"
+            options={options.authors.map((author) => ({ value: author.id, label: author.fullName }))}
+            value={filters.recordedById}
+            onChange={(recordedById) => onChange({ ...filters, recordedById })}
+          />
+        </View>
       )}
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingVertical: spacing.sm },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingVertical: spacing.sm },
+  filter: { minWidth: 0, flexGrow: 1, flexBasis: '46%' },
 });

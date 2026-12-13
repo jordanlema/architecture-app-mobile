@@ -69,8 +69,8 @@ export function ProjectProgressTab({ projectId }: ProjectProgressTabProps) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    list: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
-    day: { fontSize: fontSize.bodyLg, fontWeight: '600', marginTop: spacing.md, textTransform: 'capitalize' },
+    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
+    day: { fontSize: fontSize.bodyLg, fontWeight: '700', marginTop: spacing.md, textTransform: 'capitalize', color: colors.text },
     caption: { color: colors.muted },
   });
 }

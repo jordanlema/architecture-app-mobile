@@ -19,7 +19,12 @@ export function ProgressEntryCard({ entry, onPress }: ProgressEntryCardProps) {
   const hasLocation = entry.latitude !== null && entry.longitude !== null;
 
   return (
-    <Pressable onPress={() => onPress(entry.id)} style={styles.card}>
+    <Pressable
+      onPress={() => onPress(entry.id)}
+      style={styles.card}
+      accessibilityRole="button"
+      accessibilityLabel={`Ver avance de ${formatItemLabel(budgetItem)}`}
+    >
       <Text style={styles.title}>
         {formatItemLabel(budgetItem)}
       </Text>
@@ -41,7 +46,7 @@ export function ProgressEntryCard({ entry, onPress }: ProgressEntryCardProps) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    card: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, gap: spacing.xs, backgroundColor: colors.surface },
+    card: { padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, gap: spacing.sm, backgroundColor: colors.surface },
     title: { fontWeight: '600', color: colors.text },
     body: { color: colors.text },
     caption: { color: colors.muted, fontSize: fontSize.caption },
