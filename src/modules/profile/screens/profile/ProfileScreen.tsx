@@ -1,4 +1,4 @@
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, ScrollView, StyleSheet, Text } from 'react-native';
 import Toast from 'react-native-toast-message';
 
 import { logout } from '@/lib/session';
@@ -6,6 +6,8 @@ import { fontSize, spacing, useThemeColors, useThemedStyles } from '@/lib/theme'
 import type { ThemeColors } from '@/lib/theme';
 import { ProfileDetails } from '@/modules/profile/components/ProfileDetails';
 import { ThemeSelector } from '@/modules/profile/components/ThemeSelector';
+import { AccessibilitySettings } from '@/modules/profile/components/AccessibilitySettings';
+import { MfaSettings } from '@/modules/profile/components/MfaSettings';
 import { useProfile } from '@/modules/profile/hooks/useProfile';
 import { usePendingProgress } from '@/modules/progress/hooks/queries/usePendingProgress';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
@@ -35,18 +37,20 @@ export function ProfileScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Perfil</Text>
       <ProfileDetails fullName={fullName} email={email} roleLabels={roleLabels} />
       <ThemeSelector />
+      <AccessibilitySettings />
+      <MfaSettings />
       <Button title="Cerrar sesión" color={colors.danger} onPress={confirmLogout} />
-    </View>
+    </ScrollView>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    container: { flex: 1, padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.lg },
+    container: { flexGrow: 1, padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.lg },
     title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text },
   });
 }
