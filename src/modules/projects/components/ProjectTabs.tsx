@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
@@ -13,7 +13,7 @@ interface ProjectTabsProps {
 export function ProjectTabs({ tabs, activeKey, onChange }: ProjectTabsProps) {
   const styles = useThemedStyles(createStyles);
   return (
-    <View style={styles.row}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
       {tabs.map((tab) => {
         const isActive = tab.key === activeKey;
         return (
@@ -32,14 +32,14 @@ export function ProjectTabs({ tabs, activeKey, onChange }: ProjectTabsProps) {
           </Pressable>
         );
       })}
-    </View>
+    </ScrollView>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border },
-    tab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+    tab: { minWidth: 76, minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 2, borderBottomColor: 'transparent' },
     tabActive: { borderBottomColor: colors.primary },
     label: { fontSize: fontSize.body, fontWeight: '500', color: colors.muted },
     labelActive: { color: colors.primary },
