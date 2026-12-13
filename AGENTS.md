@@ -4,7 +4,7 @@ Instructivo obligatorio para cualquier agente de IA que escriba código en este 
 
 ## 1. Contexto
 
-App móvil de gestión de obras. Roles: `architect` (contratista, dueño de la obra) y `resident` (supervisa, registra avances y gastos). Ambos son la entidad `User` (campo `roles`).
+App móvil de gestión de obras. Roles: `architect` (contratista, dueño de la obra y autor de planillas de avance) y `resident` (supervisa planillas, registra observaciones, devuelve o aprueba; no puede editar los datos reportados por otra persona). Ambos son la entidad `User` (campo `roles`).
 
 - **Front** (`architecture-app-mobile`): Expo SDK 58, Expo Router (`src/app`), TypeScript estricto, TanStack Query, Zustand + expo-secure-store, Axios, React Hook Form + Zod, expo-sqlite (offline-first en curso).
 - **Back** (`architecture-app`): NestJS, TypeORM, Postgres (Docker), class-validator.
@@ -228,6 +228,9 @@ Un hook por archivo, `useXxx`. Devuelve objetos con nombres claros, no tuplas:
 - El backend es la fuente de verdad de los montos. El cliente calcula solo para mostrar, nunca para decidir.
 - Unidades válidas: las de `UNITS` en `budget/constants/units.ts`.
 - El `architect` es dueño de la obra; el `resident` solo accede a obras donde es miembro y no ve precios.
+- El `architect` crea las planillas y corrige las que el `resident` devuelve. El `resident` revisa, comenta, devuelve, verifica y aprueba, pero no modifica cantidades ni evidencia del autor.
+- Cada corrección crea una nueva versión y conserva las anteriores. Una planilla aprobada no se sobrescribe; cualquier rectificación autorizada queda como un registro nuevo con responsable, motivo e historial.
+- Una incidencia puede proponer trabajo imprevisto; solo un cambio aprobado incorpora su categoría/rubro al presupuesto vigente. El presupuesto inicial se conserva para comparación y auditoría.
 - Un solo presupuesto por obra; para reemplazarlo se elimina el anterior.
 
 ## 14. Señales de alerta: si escribes esto, está mal
