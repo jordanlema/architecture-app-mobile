@@ -112,7 +112,7 @@ export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     form: { gap: spacing.lg },
-    section: { gap: spacing.sm },
+    section: { gap: spacing.sm, padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface },
     sectionTitle: { color: colors.text, fontSize: fontSize.label, fontWeight: '700' },
     fieldRows: { gap: spacing.md },
     row: { flexDirection: 'row', gap: spacing.md },

@@ -26,7 +26,7 @@ export function NewProjectScreen() {
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <View style={styles.header}>
         <BackButton onPress={() => router.back()} />
-        <Text style={styles.title}>Nuevo proyecto</Text>
+        <Text style={styles.title}>Nueva obra</Text>
       </View>
       <ProjectForm isSaving={isPending} onSubmit={create} onCancel={() => router.back()} />
       {error && <Text style={styles.error}>{error.message}</Text>}
