@@ -8,7 +8,7 @@ export const loginFormSchema = z.object({
 export type LoginForm = z.input<typeof loginFormSchema>;
 export type LoginPayload = z.output<typeof loginFormSchema>;
 
-export const loginResponseSchema = z.object({
+export const sessionResponseSchema = z.object({
   data: z.object({
     token: z.string().min(1),
     user: z.object({
@@ -20,4 +20,15 @@ export const loginResponseSchema = z.object({
   }),
 });
 
+export const loginResponseSchema = z.union([
+  sessionResponseSchema,
+  z.object({
+    data: z.object({
+      mfaRequired: z.literal(true),
+      challengeToken: z.string().min(1),
+    }),
+  }),
+]);
+
 export type LoginResponse = z.infer<typeof loginResponseSchema>['data'];
+export type AuthSessionResponse = z.infer<typeof sessionResponseSchema>['data'];

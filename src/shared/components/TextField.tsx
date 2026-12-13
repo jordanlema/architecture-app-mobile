@@ -6,7 +6,7 @@ import type { ThemeColors } from '@/lib/theme';
 
 export type TextFieldProps = Pick<
   TextInputProps,
-  'value' | 'onChangeText' | 'onBlur' | 'placeholder' | 'keyboardType' | 'autoCapitalize' | 'multiline' | 'secureTextEntry'
+  'value' | 'onChangeText' | 'onBlur' | 'placeholder' | 'keyboardType' | 'autoCapitalize' | 'multiline' | 'secureTextEntry' | 'maxLength'
 > & {
   label: string;
   error?: string;
