@@ -32,12 +32,13 @@ export function TextField({ label, error, ...inputProps }: TextFieldProps) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     field: { gap: spacing.xs },
-    label: { color: colors.text },
+    label: { color: colors.text, fontSize: fontSize.caption, fontWeight: '500' },
     input: {
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: radius.md,
       padding: spacing.md,
+      minHeight: 48,
       color: colors.text,
       backgroundColor: colors.surface,
     },
