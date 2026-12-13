@@ -50,10 +50,10 @@ export function ResidentActivityScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     loader: { flex: 1 },
-    list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm },
+    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl, gap: spacing.md },
     header: { gap: spacing.xs, marginBottom: spacing.sm },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
-    section: { fontSize: fontSize.section, fontWeight: '600', marginTop: spacing.md },
+    title: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
+    section: { fontSize: fontSize.section, fontWeight: '600', marginTop: spacing.md, color: colors.text },
     caption: { color: colors.muted },
   });
 }

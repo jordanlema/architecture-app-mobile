@@ -24,7 +24,7 @@ export function ResidentActivityCard({ activity }: ResidentActivityCardProps) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    card: { padding: spacing.md, gap: spacing.xs, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface },
+    card: { padding: spacing.md, gap: spacing.xs, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, backgroundColor: colors.surface },
     title: { fontWeight: '600', color: colors.text },
     body: { color: colors.text },
     caption: { color: colors.muted, fontSize: fontSize.caption },

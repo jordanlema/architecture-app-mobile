@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { ActivityIndicator, Button, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { spacing } from '@/lib/theme';
+import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
+import type { ThemeColors } from '@/lib/theme';
 import { createResidentSchema } from '@/modules/residents/schemas/create-resident.schema';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateResidentForm, CreateResidentPayload } from '@/modules/residents/schemas/create-resident.schema';
@@ -24,6 +25,8 @@ const FIELDS: {
 ];
 
 export function ResidentForm({ isSaving, onSubmit }: ResidentFormProps) {
+  const colors = useThemeColors();
+  const styles = useThemedStyles(createStyles);
   const { control, handleSubmit } = useForm<CreateResidentForm, unknown, CreateResidentPayload>({
     resolver: zodResolver(createResidentSchema),
     defaultValues: { fullName: '', email: '', password: '' },
@@ -34,11 +37,26 @@ export function ResidentForm({ isSaving, onSubmit }: ResidentFormProps) {
       {FIELDS.map(({ name, label, inputProps }) => (
         <FormTextField key={name} control={control} name={name} label={label} {...inputProps} />
       ))}
-      {isSaving ? <ActivityIndicator /> : <Button title="Crear residente" onPress={() => void handleSubmit(onSubmit)()} />}
+      {isSaving ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : (
+        <Pressable
+          onPress={() => void handleSubmit(onSubmit)()}
+          accessibilityRole="button"
+          style={({ pressed }) => [styles.submit, pressed && styles.pressed]}
+        >
+          <Text style={styles.submitLabel}>Crear residente</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  form: { gap: spacing.md },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    form: { gap: spacing.md },
+    submit: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.primary },
+    submitLabel: { color: colors.onPrimary, fontSize: fontSize.label, fontWeight: '600' },
+    pressed: { opacity: 0.86 },
+  });
+}

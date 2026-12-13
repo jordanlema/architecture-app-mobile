@@ -50,9 +50,9 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     loader: { flex: 1 },
     screen: { flex: 1 },
-    list: { padding: spacing.lg, paddingTop: spacing.screenTop, gap: spacing.sm, paddingBottom: spacing.xxxl * 2 },
+    list: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
     header: { gap: spacing.xs, marginBottom: spacing.sm },
-    title: { fontSize: fontSize.title, fontWeight: '600', color: colors.text},
+    title: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
     caption: { color: colors.muted },
   });
 }
