@@ -1,15 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { OFFLINE_QUERY_OPTIONS } from '@/lib/offline/offline-query-options';
 import { projectKeys } from '@/lib/query/keys/projects.keys';
 import { selectUserId, useSessionStore } from '@/lib/session';
-import { getProjectAction } from '@/modules/projects/actions/get-project.action';
+import { loadProjectDetail } from '@/modules/projects/services/project-offline.service';
 
 export function useProjectDetail(id: string) {
   const userId = useSessionStore(selectUserId);
 
   return useQuery({
     queryKey: projectKeys.detail(userId, id),
-    queryFn: ({ signal }) => getProjectAction(id, signal),
+    queryFn: ({ signal }) => loadProjectDetail(id, signal),
     enabled: userId !== null && Boolean(id),
+    ...OFFLINE_QUERY_OPTIONS,
   });
 }

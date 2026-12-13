@@ -24,6 +24,11 @@ export const snapshotRepository = {
     );
   },
 
+  async remove(userId: string, key: string): Promise<void> {
+    const db = await getDatabase();
+    await db.runAsync('DELETE FROM offline_snapshots WHERE owner_id = ? AND key = ?', userId, key);
+  },
+
   async clear(userId: string): Promise<void> {
     const db = await getDatabase();
     await db.runAsync('DELETE FROM offline_snapshots WHERE owner_id = ?', userId);

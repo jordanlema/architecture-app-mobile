@@ -10,6 +10,7 @@ import { useProjectResident } from '@/modules/projects/hooks/mutations/useProjec
 import { useProjectDetail } from '@/modules/projects/hooks/queries/useProjectDetail';
 import { useAvailableResidents } from '@/modules/residents/hooks/queries/useAvailableResidents';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
+import { SavedDataNotice } from '@/shared/components/SavedDataNotice';
 import { confirmDestructive } from '@/shared/utils/confirm-destructive';
 
 export function ProjectInfoScreen() {
@@ -47,6 +48,7 @@ export function ProjectInfoScreen() {
       <View style={styles.header}>
         <Text style={styles.title}>{project.name}</Text>
       </View>
+      <SavedDataNotice error={error} />
       <ProjectContractDetails project={project} />
       <ResidentSection
         resident={project.resident}
