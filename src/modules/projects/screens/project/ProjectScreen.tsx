@@ -6,6 +6,7 @@ import { toLocalDateString } from '@/lib/calendar-date';
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
 import { spacing } from '@/lib/theme';
 import { ProjectNotStartedNotice } from '@/modules/progress/components/ProjectNotStartedNotice';
+import { ProjectIncidentsTab } from '@/modules/incidents/screens/ProjectIncidentsTab';
 import { useProgressSummary } from '@/modules/progress/hooks/queries/useProgressSummary';
 import { ProjectProgressTab } from '@/modules/progress/screens/project-progress/ProjectProgressTab';
 import { ProjectSummaryTab } from '@/modules/progress/screens/project-summary/ProjectSummaryTab';
@@ -64,9 +65,13 @@ export function ProjectScreen() {
         />
       )}
       {activeTab === 'progress' && <ProjectProgressTab projectId={projectId} />}
+      {activeTab === 'incidents' && <ProjectIncidentsTab projectId={projectId} />}
       {activeTab === 'summary' && <ProjectSummaryTab projectId={projectId} />}
       {isArchitect && canRecordProgress && (
         <Fab label="+ Avance" onPress={() => router.push(`/projects/${projectId}/progress/new`)} />
+      )}
+      {activeTab === 'incidents' && (
+        <Fab label="+ Imprevisto" onPress={() => router.push(`/projects/${projectId}/incidents/new`)} />
       )}
     </View>
   );
