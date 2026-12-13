@@ -5,6 +5,7 @@ import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/li
 import type { ThemeColors } from '@/lib/theme';
 import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
 import { useReviewProgress } from '@/modules/progress/hooks/mutations/useReviewProgress';
+import { useProgressHistory } from '@/modules/progress/hooks/queries/useProgressHistory';
 import { useApiImageSource } from '@/lib/api/useApiImageSource';
 import { PhotoThumbnails } from '@/modules/progress/components/PhotoThumbnails';
 import { ProgressHistorySection } from '@/modules/progress/components/ProgressHistorySection';
@@ -22,6 +23,7 @@ export function ProgressReviewContent({ projectId, entry, canReview, onBack }: P
   const styles = useThemedStyles(createStyles);
   const [observation, setObservation] = useState('');
   const review = useReviewProgress(projectId, entry.id);
+  const history = useProgressHistory(projectId, entry.id);
   const toSource = useApiImageSource();
   const isPending = entry.status === 'pending';
 
@@ -42,7 +44,7 @@ export function ProgressReviewContent({ projectId, entry, canReview, onBack }: P
           photos={entry.photos.map((photo) => ({ key: photo.id, source: toSource(photo.url) }))}
         />
       )}
-      <ProgressHistorySection projectId={projectId} progressId={entry.id} />
+      <ProgressHistorySection versions={history.data?.versions ?? []} isLoading={history.isLoading} isError={history.isError} />
       {canReview && isPending && (
         <View style={styles.reviewBox}>
           <Text style={styles.label}>Observaciones de revisión</Text>

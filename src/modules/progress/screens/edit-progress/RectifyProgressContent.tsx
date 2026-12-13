@@ -8,6 +8,7 @@ import { EntryPhotosSection } from '@/modules/progress/components/EntryPhotosSec
 import { ProgressHistorySection } from '@/modules/progress/components/ProgressHistorySection';
 import { ProgressForm } from '@/modules/progress/components/ProgressForm';
 import { useCreateRectification } from '@/modules/progress/hooks/mutations/useCreateRectification';
+import { useProgressHistory } from '@/modules/progress/hooks/queries/useProgressHistory';
 import { usePhotoDraft } from '@/modules/progress/hooks/usePhotoDraft';
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { useRecordableItems } from '@/modules/progress/hooks/queries/useRecordableItems';
@@ -35,6 +36,7 @@ export function RectifyProgressContent({ projectId, entry, defaultValues }: Rect
   });
   const projectStartDate = useProjectStartDate(projectId);
   const mutation = useCreateRectification(projectId, entry);
+  const history = useProgressHistory(projectId, entry.id);
   const photoDraft = usePhotoDraft(entry.photos);
 
   if (isLoading) return <ActivityIndicator style={styles.loader} />;
@@ -62,7 +64,7 @@ export function RectifyProgressContent({ projectId, entry, defaultValues }: Rect
         <Text style={styles.title}>Rectificar planilla</Text>
       </View>
       <Text style={styles.description}>Se guardará una nueva versión. La planilla aprobada permanecerá en el historial.</Text>
-      <ProgressHistorySection projectId={projectId} progressId={entry.id} />
+      <ProgressHistorySection versions={history.data?.versions ?? []} isLoading={history.isLoading} isError={history.isError} />
       <ProgressForm
         items={items}
         defaultValues={defaultValues}
