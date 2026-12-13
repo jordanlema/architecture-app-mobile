@@ -29,8 +29,14 @@ export function ResidentsScreen() {
         onRefresh={() => void refetch()}
         ListHeaderComponent={
           <View style={styles.header}>
-            <Text style={styles.title}>Residentes</Text>
+            <Text style={styles.date}>{new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' })}</Text>
+            <Text style={styles.title}>Personal</Text>
+            <Text style={styles.subtitle}>Residentes con acceso a tus obras</Text>
             <SavedDataNotice error={error} />
+            <View style={styles.sectionHeading}>
+              <Text style={styles.sectionTitle}>Equipo técnico</Text>
+              <Text style={styles.count}>{residents.length} integrantes</Text>
+            </View>
           </View>
         }
         ListEmptyComponent={<Text style={styles.caption}>Aún no tienes residentes. Crea el primero.</Text>}
@@ -52,7 +58,12 @@ function createStyles(colors: ThemeColors) {
     screen: { flex: 1 },
     list: { paddingHorizontal: spacing.lg, paddingTop: spacing.xl, gap: spacing.md, paddingBottom: spacing.xxxl * 2 },
     header: { gap: spacing.xs, marginBottom: spacing.sm },
-    title: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
+    date: { color: colors.muted, fontSize: fontSize.caption, textTransform: 'uppercase', letterSpacing: 1 },
+    title: { fontSize: fontSize.title, fontWeight: '700', color: colors.text },
+    subtitle: { color: colors.muted, fontSize: fontSize.body, marginBottom: spacing.md },
+    sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: spacing.sm },
+    sectionTitle: { color: colors.text, fontSize: fontSize.body, fontWeight: '700' },
+    count: { color: colors.muted, fontSize: fontSize.caption },
     caption: { color: colors.muted },
   });
 }
