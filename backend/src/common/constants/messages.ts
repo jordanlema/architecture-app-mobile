@@ -49,6 +49,10 @@ export const MESSAGES = {
     deleted: 'Presupuesto eliminado correctamente.',
     unitInvalid: 'El presupuesto contiene una unidad no permitida.',
     fileTooLarge: 'El archivo supera el límite permitido de 10 MB.',
+    rowMissingData: (rowNumber: number) =>
+      `Fila ${rowNumber}: faltan datos o hay valores numéricos inválidos.`,
+    rowUnitNotAllowed: (rowNumber: number, unit: string) =>
+      `Fila ${rowNumber}: la unidad "${unit}" no está permitida.`,
     itemNotFound: 'No se encontró el rubro.',
     codeInvalid: 'El código del rubro no es válido.',
     codeTooLong: 'El código supera la longitud permitida.',

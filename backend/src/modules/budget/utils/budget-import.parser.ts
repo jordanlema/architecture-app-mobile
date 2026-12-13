@@ -167,14 +167,14 @@ function validateRow(row: ParsedRow): RowValidation {
   ) {
     return {
       status: 'invalid',
-      warning: `Fila ${row.rowNumber}: faltan datos o hay valores numéricos inválidos.`,
+      warning: MESSAGES.budget.rowMissingData(row.rowNumber),
     };
   }
   const normalizedUnit = normalizeUnit(row.unit);
   if (!isValidUnit(row.unit))
     return {
       status: 'invalid',
-      warning: `Fila ${row.rowNumber}: la unidad "${row.unit}" no está permitida.`,
+      warning: MESSAGES.budget.rowUnitNotAllowed(row.rowNumber, row.unit),
     };
   return {
     status: 'valid',
