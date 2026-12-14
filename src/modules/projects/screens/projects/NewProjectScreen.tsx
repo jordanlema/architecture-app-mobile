@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { useProjectLocation } from '@/modules/projects/hooks/useProjectLocation';
 import { notifyLocal } from '@/lib/notifications';
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
@@ -13,6 +14,7 @@ export function NewProjectScreen() {
   const styles = useThemedStyles(createStyles);
   const router = useRouter();
   const { mutate, isPending, error } = useCreateProject();
+  const { getCurrentLocation, resolveAddress } = useProjectLocation();
 
   const create = (payload: CreateProjectPayload) =>
     mutate(payload, {
@@ -28,7 +30,13 @@ export function NewProjectScreen() {
         <BackButton onPress={() => router.back()} />
         <Text style={styles.title}>Nueva obra</Text>
       </View>
-      <ProjectForm isSaving={isPending} onSubmit={create} onCancel={() => router.back()} />
+      <ProjectForm
+        isSaving={isPending}
+        onSubmit={create}
+        onCancel={() => router.back()}
+        onResolveAddress={resolveAddress}
+        onGetCurrentLocation={getCurrentLocation}
+      />
       {error && <Text style={styles.error}>{error.message}</Text>}
     </ScrollView>
   );

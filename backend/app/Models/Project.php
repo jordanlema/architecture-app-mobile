@@ -21,6 +21,8 @@ class Project extends UuidModel
             'startDate' => 'date:Y-m-d',
             'totalBudget' => 'decimal:2',
             'durationDays' => 'integer',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 

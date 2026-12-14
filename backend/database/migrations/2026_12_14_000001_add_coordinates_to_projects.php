@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (! Schema::hasTable('projects')) {
+            return;
+        }
+
+        Schema::table('projects', function (Blueprint $table): void {
+            if (! Schema::hasColumn('projects', 'latitude')) {
+                $table->decimal('latitude', 10, 7)->nullable();
+            }
+            if (! Schema::hasColumn('projects', 'longitude')) {
+                $table->decimal('longitude', 10, 7)->nullable();
+            }
+        });
+    }
+
+    public function down(): void
+    {
+        // Keep recorded worksite locations in the database during rollback.
+    }
+};

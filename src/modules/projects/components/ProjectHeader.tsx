@@ -10,9 +10,10 @@ interface ProjectHeaderProps {
   location: string;
   onBack: () => void;
   onOpenInfo?: () => void;
+  onOpenMap?: () => void;
 }
 
-export function ProjectHeader({ name, location, onBack, onOpenInfo }: ProjectHeaderProps) {
+export function ProjectHeader({ name, location, onBack, onOpenInfo, onOpenMap }: ProjectHeaderProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   return (
@@ -21,6 +22,11 @@ export function ProjectHeader({ name, location, onBack, onOpenInfo }: ProjectHea
       <View style={styles.titles}>
         <Text style={styles.name} numberOfLines={1}>{name}</Text>
         <Text style={styles.location}>{location}</Text>
+        {onOpenMap && (
+          <Pressable onPress={onOpenMap} accessibilityRole="link" accessibilityLabel="Ver ubicación de la obra en el mapa">
+            <Text style={styles.mapLink}>Ver ubicación en el mapa</Text>
+          </Pressable>
+        )}
       </View>
       {onOpenInfo && (
         <Pressable
@@ -43,6 +49,7 @@ function createStyles(colors: ThemeColors) {
     titles: { flex: 1, gap: spacing.xs },
     name: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
     location: { color: colors.muted, fontSize: fontSize.caption },
+    mapLink: { color: colors.primary, fontSize: fontSize.caption, fontWeight: '600' },
     menuButton: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   });
 }

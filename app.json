@@ -47,7 +47,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "La ubicación se guarda con cada avance de obra que registras."
+          "locationWhenInUsePermission": "La ubicación se usa para ubicar obras y registrar avances."
         }
       ],
       [

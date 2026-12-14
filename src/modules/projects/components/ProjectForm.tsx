@@ -1,20 +1,26 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
+import type { Coordinates } from '@/lib/location';
 import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { createProjectSchema } from '@/modules/projects/schemas/create-project.schema';
+import { ProjectLocationPicker } from '@/modules/projects/components/ProjectLocationPicker';
 import { FormDateField } from '@/shared/components/FormDateField';
 import { FormTextField } from '@/shared/components/FormTextField';
 import type { CreateProjectPayload } from '@/modules/projects/interfaces/create-project-payload.interface';
 import type { CreateProjectForm } from '@/modules/projects/schemas/create-project.schema';
+import type { CurrentProjectLocationResult } from '@/modules/projects/services/project-location.service';
 
 interface ProjectFormProps {
   isSaving: boolean;
   onSubmit: (payload: CreateProjectPayload) => void;
   onCancel: () => void;
+  onResolveAddress: (coordinates: Coordinates) => Promise<string | null>;
+  onGetCurrentLocation: () => Promise<CurrentProjectLocationResult>;
 }
 
 interface ProjectField {
@@ -50,19 +56,67 @@ const EMPTY_FORM: CreateProjectForm = {
   startDate: '',
   durationDays: '',
   totalBudget: '',
+  latitude: null,
+  longitude: null,
 };
 
-export function ProjectForm({ isSaving, onSubmit, onCancel }: ProjectFormProps) {
+export function ProjectForm({ isSaving, onSubmit, onCancel, onResolveAddress, onGetCurrentLocation }: ProjectFormProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
-  const { control, handleSubmit } = useForm<CreateProjectForm, unknown, CreateProjectPayload>({
+  const [locationMessage, setLocationMessage] = useState<string | null>(null);
+  const [isResolvingAddress, setIsResolvingAddress] = useState(false);
+  const { control, handleSubmit, setValue } = useForm<CreateProjectForm, unknown, CreateProjectPayload>({
     resolver: zodResolver(createProjectSchema),
     defaultValues: EMPTY_FORM,
   });
+  const latitude = useWatch({ control, name: 'latitude' });
+  const longitude = useWatch({ control, name: 'longitude' });
+  const coordinates = latitude !== null && longitude !== null ? { latitude, longitude } : null;
+
+  const selectCoordinates = async (selected: Coordinates) => {
+    setValue('latitude', selected.latitude, { shouldValidate: true });
+    setValue('longitude', selected.longitude, { shouldValidate: true });
+    setLocationMessage(null);
+    setIsResolvingAddress(true);
+    const address = await onResolveAddress(selected);
+    setIsResolvingAddress(false);
+    setLocationMessage(address ? 'Dirección obtenida del punto seleccionado.' : 'No se pudo obtener la dirección. Escríbela manualmente.');
+    if (address) setValue('location', address, { shouldValidate: true });
+  };
+
+  const useCurrentLocation = async () => {
+    const result = await onGetCurrentLocation();
+    if (result.status === 'captured') {
+      setValue('latitude', result.coordinates.latitude, { shouldValidate: true });
+      setValue('longitude', result.coordinates.longitude, { shouldValidate: true });
+      if (result.address) setValue('location', result.address, { shouldValidate: true });
+      setLocationMessage(result.address ? 'Ubicación actual registrada.' : 'Punto registrado; escribe una dirección si la necesitas.');
+      return result.coordinates;
+    }
+    setLocationMessage(result.status === 'denied' ? 'Permite el acceso a la ubicación o marca un punto en el mapa.' : 'No se pudo obtener tu ubicación. Marca un punto en el mapa.');
+    return null;
+  };
+
+  const clearCoordinatesForManualLocation = () => {
+    if (!coordinates) return;
+    setValue('latitude', null, { shouldValidate: true });
+    setValue('longitude', null, { shouldValidate: true });
+    setLocationMessage(null);
+  };
   const renderField = (field: ProjectField) => (
     <View key={field.name} style={styles.fieldColumn}>
       {field.isDate ? (
         <FormDateField control={control} name={field.name} label={field.label} />
+      ) : field.name === 'location' ? (
+        <ProjectLocationPicker
+          control={control}
+          coordinates={coordinates}
+          isResolvingAddress={isResolvingAddress}
+          message={locationMessage}
+          onSelectCoordinates={selectCoordinates}
+          onUseCurrentLocation={useCurrentLocation}
+          onManualLocationChange={clearCoordinatesForManualLocation}
+        />
       ) : (
         <FormTextField control={control} name={field.name} label={field.label} autoCapitalize="sentences" {...field.inputProps} />
       )}

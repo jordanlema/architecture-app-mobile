@@ -22,6 +22,8 @@ export const progressSummarySchema = z.object({
   project: z.object({
     name: z.string(),
     location: z.string(),
+    latitude: z.number().min(-90).max(90).nullable().optional(),
+    longitude: z.number().min(-180).max(180).nullable().optional(),
     // Opcional: una copia guardada o un servidor anterior pueden no traerla; sin ella no se valida el inicio.
     startDate: z.iso.date().optional(),
   }),

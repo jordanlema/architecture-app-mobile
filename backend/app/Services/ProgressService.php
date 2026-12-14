@@ -188,7 +188,10 @@ class ProgressService
         $reports = $this->currentReports($project->id)->get();
         $approved = $this->quantityByItem($reports, ['approved']);
         $claimed = $this->quantityByItem($reports, ['pending', 'approved']);
-        return ['project' => ['name' => $project->name, 'location' => $project->location, 'startDate' => $project->startDate->format('Y-m-d')],
+        return ['project' => ['name' => $project->name, 'location' => $project->location,
+            'latitude' => $project->latitude === null ? null : (float) $project->latitude,
+            'longitude' => $project->longitude === null ? null : (float) $project->longitude,
+            'startDate' => $project->startDate->format('Y-m-d')],
             'categories' => $categories->map(fn (BudgetCategory $category) => $this->summaryCategory($category, $approved, $claimed))->all()];
     }
 
