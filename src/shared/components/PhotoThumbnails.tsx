@@ -56,20 +56,8 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
     image: { borderRadius: radius.md, backgroundColor: colors.track },
-    remove: {
-      position: 'absolute',
-      top: spacing.xs,
-      right: spacing.xs,
-      width: REMOVE_CONTROL_SIZE,
-      height: REMOVE_CONTROL_SIZE,
-      borderRadius: REMOVE_CONTROL_SIZE / 2,
-      backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center',
-    },
-    add: {
-      borderWidth: 1, borderStyle: 'dashed', borderColor: colors.muted, borderRadius: radius.md,
-      alignItems: 'center', justifyContent: 'center',
-    },
-    addText: { fontSize: fontSize.title, color: colors.muted },
+    remove: { position: 'absolute', top: spacing.xs, right: spacing.xs, width: REMOVE_CONTROL_SIZE, height: REMOVE_CONTROL_SIZE, borderRadius: REMOVE_CONTROL_SIZE / 2, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center' },
+    add: { borderWidth: 1, borderStyle: 'dashed', borderColor: colors.muted, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
     caption: { fontSize: fontSize.caption, color: colors.muted },
   });
 }

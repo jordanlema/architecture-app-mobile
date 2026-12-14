@@ -7,7 +7,7 @@ import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry
 import { useReviewProgress } from '@/modules/progress/hooks/mutations/useReviewProgress';
 import { useProgressHistory } from '@/modules/progress/hooks/queries/useProgressHistory';
 import { useApiImageSource } from '@/lib/api/useApiImageSource';
-import { PhotoThumbnails } from '@/modules/progress/components/PhotoThumbnails';
+import { PhotoThumbnails } from '@/shared/components/PhotoThumbnails';
 import { ProgressHistorySection } from '@/modules/progress/components/ProgressHistorySection';
 import { BackButton } from '@/shared/components/BackButton';
 

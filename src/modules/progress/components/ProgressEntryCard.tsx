@@ -4,7 +4,7 @@ import { useApiImageSource } from '@/lib/api/useApiImageSource';
 import { formatDateTime, formatItemLabel, formatQuantity } from '@/lib/format';
 import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
-import { PhotoThumbnails } from '@/modules/progress/components/PhotoThumbnails';
+import { PhotoThumbnails } from '@/shared/components/PhotoThumbnails';
 import type { ProgressEntry } from '@/modules/progress/interfaces/progress-entry.interface';
 
 interface ProgressEntryCardProps {
