@@ -10,7 +10,6 @@ import { useLogin } from '@/modules/auth/hooks/mutations/useLogin';
 import { useVerifyMfa } from '@/modules/auth/hooks/mutations/useVerifyMfa';
 import type { MfaCodePayload } from '@/modules/auth/schemas/mfa-code.schema';
 
-const LOGIN_TITLE_SCALE = 1.35;
 const BRAND_ICON_SIZE = 30;
 
 export function LoginScreen() {
@@ -72,17 +71,17 @@ export function LoginScreen() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     screen: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: spacing.xl, paddingVertical: spacing.xxl },
-    content: { width: '100%', maxWidth: 480, alignSelf: 'center', gap: spacing.xxl },
+    content: { width: '100%', maxWidth: 480, alignSelf: 'center', gap: spacing.xl },
     brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     brandMark: { width: 68, height: 68, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, backgroundColor: colors.primary },
     brandCopy: { gap: spacing.xs },
     brandName: { color: colors.primary, fontSize: fontSize.section, fontWeight: '700', letterSpacing: 1.5 },
     brandCaption: { color: colors.muted, fontSize: fontSize.body },
-    heading: { gap: spacing.sm, marginTop: spacing.md },
-    eyebrow: { color: colors.muted, fontSize: fontSize.body, fontWeight: '600', letterSpacing: 1 },
-    title: { fontSize: fontSize.title * LOGIN_TITLE_SCALE, fontWeight: '700', color: colors.text },
-    subtitle: { color: colors.muted, fontSize: fontSize.bodyLg, lineHeight: 26 },
-    formCard: { gap: spacing.md, padding: spacing.xl, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, backgroundColor: colors.surface },
+    heading: { gap: spacing.xs, marginTop: spacing.sm },
+    eyebrow: { color: colors.muted, fontSize: fontSize.caption, fontWeight: '600', letterSpacing: 0.8 },
+    title: { fontSize: fontSize.title, fontWeight: '700', color: colors.text },
+    subtitle: { color: colors.muted, fontSize: fontSize.body, lineHeight: 20 },
+    formCard: { gap: spacing.md, padding: spacing.lg, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, backgroundColor: colors.surface },
     error: { color: colors.danger, fontSize: fontSize.caption, paddingTop: spacing.xs },
     backButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
     back: { color: colors.primary, fontSize: fontSize.label, fontWeight: '600' },
