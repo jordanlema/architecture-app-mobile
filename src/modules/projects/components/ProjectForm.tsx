@@ -80,7 +80,7 @@ export function ProjectForm({ isSaving, onSubmit, onCancel, onResolveAddress, on
     setIsResolvingAddress(true);
     const address = await onResolveAddress(selected);
     setIsResolvingAddress(false);
-    setLocationMessage(address ? 'Dirección obtenida del punto seleccionado.' : 'No se pudo obtener la dirección. Escríbela manualmente.');
+    setLocationMessage(address ? null : 'No se encontró la dirección; puedes escribirla.');
     if (address) setValue('location', address, { shouldValidate: true });
   };
 
@@ -90,10 +90,10 @@ export function ProjectForm({ isSaving, onSubmit, onCancel, onResolveAddress, on
       setValue('latitude', result.coordinates.latitude, { shouldValidate: true });
       setValue('longitude', result.coordinates.longitude, { shouldValidate: true });
       if (result.address) setValue('location', result.address, { shouldValidate: true });
-      setLocationMessage(result.address ? 'Ubicación actual registrada.' : 'Punto registrado; escribe una dirección si la necesitas.');
+      setLocationMessage(result.address ? null : 'Punto guardado; escribe la dirección si hace falta.');
       return result.coordinates;
     }
-    setLocationMessage(result.status === 'denied' ? 'Permite el acceso a la ubicación o marca un punto en el mapa.' : 'No se pudo obtener tu ubicación. Marca un punto en el mapa.');
+    setLocationMessage(result.status === 'denied' ? 'Permite la ubicación o marca un punto en el mapa.' : 'No se obtuvo ubicación; marca un punto en el mapa.');
     return null;
   };
 

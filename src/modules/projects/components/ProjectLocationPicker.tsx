@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Controller } from 'react-hook-form';
+import { SymbolView } from 'expo-symbols';
 import { z } from 'zod';
 
 import type { Coordinates } from '@/lib/location';
@@ -78,8 +79,15 @@ export function ProjectLocationPicker({ control, coordinates, isResolvingAddress
           error={fieldState.error?.message}
         />
       )} />
-      <Pressable onPress={openPicker} accessibilityRole="button" style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}>
-        <Text style={styles.mapButtonLabel}>{coordinates ? 'Cambiar punto en el mapa' : 'Elegir punto en el mapa'}</Text>
+      <Pressable
+        onPress={openPicker}
+        accessibilityRole="button"
+        accessibilityLabel={coordinates ? 'Cambiar ubicación en el mapa' : 'Elegir ubicación en el mapa'}
+        accessibilityHint="Abre el mapa para marcar el lugar de la obra"
+        style={({ pressed }) => [styles.mapButton, pressed && styles.pressed]}
+      >
+        <SymbolView name={{ ios: 'map', android: 'map', web: 'map' }} tintColor={colors.primary} size={16} />
+        <Text numberOfLines={1} style={styles.mapButtonLabel}>{coordinates ? 'Cambiar punto' : 'Elegir punto'}</Text>
       </Pressable>
       {isResolvingAddress && <ActivityIndicator color={colors.primary} />}
       {message && <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text>}
@@ -117,8 +125,8 @@ export function ProjectLocationPicker({ control, coordinates, isResolvingAddress
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: { gap: spacing.xs },
-    mapButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.md, backgroundColor: colors.primarySurface },
-    mapButtonLabel: { color: colors.primary, fontSize: fontSize.body, fontWeight: '600' },
+    mapButton: { minHeight: 40, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.xs },
+    mapButtonLabel: { color: colors.primary, fontSize: fontSize.caption, fontWeight: '600' },
     message: { color: colors.muted, fontSize: fontSize.caption },
     modal: { flex: 1, paddingTop: spacing.xxxl, backgroundColor: colors.background },
     modalHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md },
