@@ -54,7 +54,7 @@ class BudgetImportService
         $main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
         $rels = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
         $sheet = $workbook->children($main)->sheets->children($main)->sheet[0] ?? null;
-        $relationId = $sheet ? (string) $sheet->attributes($rels)['id'] : '';
+        $relationId = $sheet !== null ? (string) $sheet->attributes($rels)['id'] : '';
         $relationships = $this->readXml($zip, 'xl/_rels/workbook.xml.rels');
         return $this->resolveSheetTarget($relationships, $relationId);
     }
@@ -63,19 +63,28 @@ class BudgetImportService
     {
         $namespace = 'http://schemas.openxmlformats.org/package/2006/relationships';
         foreach ($xml->children($namespace)->Relationship as $relationship) {
-            if ((string) $relationship['Id'] === $relationId) {
-                return 'xl/'.ltrim((string) $relationship['Target'], '/');
+            $attributes = $relationship->attributes();
+            if ((string) ($attributes['Id'] ?? '') !== $relationId) {
+                continue;
             }
+
+            return $this->resolveTargetPath((string) ($attributes['Target'] ?? ''));
         }
 
         throw new \RuntimeException(Messages::BUDGET_FILE_INVALID);
+    }
+
+    private function resolveTargetPath(string $target): string
+    {
+        $target = ltrim($target, '/');
+        return str_starts_with($target, 'xl/') ? $target : 'xl/'.$target;
     }
 
     private function readXml(ZipArchive $zip, string $path): \SimpleXMLElement
     {
         $contents = $zip->getFromName($path);
         $xml = $contents === false ? false : simplexml_load_string($contents, \SimpleXMLElement::class, LIBXML_NONET);
-        if (! $xml) {
+        if ($xml === false) {
             throw new \RuntimeException(Messages::BUDGET_FILE_INVALID);
         }
 
@@ -98,16 +107,16 @@ class BudgetImportService
         $cells = [];
         $namespace = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
         foreach ($row->children($namespace)->c as $cell) {
-            $column = $this->columnIndex((string) $cell['r']);
-            $cells[$column] = $this->cellValue($cell, $shared, $namespace);
+            $attributes = $cell->attributes();
+            $column = $this->columnIndex((string) ($attributes['r'] ?? ''));
+            $cells[$column] = $this->cellValue($cell, $shared, $namespace, (string) ($attributes['t'] ?? ''));
         }
 
         return $cells;
     }
 
-    private function cellValue(\SimpleXMLElement $cell, array $shared, string $namespace): string
+    private function cellValue(\SimpleXMLElement $cell, array $shared, string $namespace, string $type): string
     {
-        $type = (string) $cell['t'];
         $children = $cell->children($namespace);
         if ($type === 's') {
             return $shared[(int) ($children->v ?? -1)] ?? '';
@@ -323,8 +332,9 @@ class BudgetImportService
 
     private function normalizeHeader(string $value): string
     {
-        $ascii = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
-        $normalized = preg_replace('/[^a-z0-9 ]/', ' ', strtolower($ascii)) ?? '';
+        $lowercase = mb_strtolower($value);
+        $ascii = strtr($lowercase, ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n']);
+        $normalized = preg_replace('/[^a-z0-9 ]/', ' ', $ascii) ?? '';
 
         return trim(preg_replace('/\s+/', ' ', $normalized) ?? '');
     }
