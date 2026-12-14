@@ -36,7 +36,7 @@ function createStyles(colors: ThemeColors) {
     container: { gap: spacing.xs, marginTop: spacing.sm },
     row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
     bar: { flex: 1 },
-    percent: { fontWeight: '600', fontSize: fontSize.label },
+    percent: { color: colors.text, fontWeight: '600', fontSize: fontSize.label, fontVariant: ['tabular-nums'] },
     caption: { color: colors.muted, fontSize: fontSize.caption },
   });
 }
