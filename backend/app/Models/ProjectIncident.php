@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ProjectIncident extends UuidModel
 {
@@ -38,5 +39,11 @@ class ProjectIncident extends UuidModel
     public function budgetItem(): BelongsTo
     {
         return $this->belongsTo(BudgetItem::class, 'budgetItemId');
+    }
+
+    public function photos(): HasMany
+    {
+        return $this->hasMany(ProjectIncidentPhoto::class, 'incidentId')
+            ->select(['id', 'incidentId', 'displayOrder']);
     }
 }

@@ -58,6 +58,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::post('/projects/{projectId}/incidents', [IncidentController::class, 'store']);
     Route::get('/projects/{projectId}/incidents', [IncidentController::class, 'index']);
+    Route::get('/projects/{projectId}/incidents/{incidentId}/photos/{photoId}', [IncidentController::class, 'photo']);
     Route::post('/projects/{projectId}/incidents/{incidentId}/review', [IncidentController::class, 'review'])->middleware('role:architect');
 
     Route::post('/projects/{projectId}/expenses', [ExpenseController::class, 'store']);

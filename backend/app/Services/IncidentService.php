@@ -6,8 +6,10 @@ use App\Models\Budget;
 use App\Models\BudgetCategory;
 use App\Models\BudgetItem;
 use App\Models\ProjectIncident;
+use App\Models\ProjectIncidentPhoto;
 use App\Models\User;
 use App\Support\Messages;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -19,7 +21,7 @@ class IncidentService
     {
     }
 
-    public function create(User $user, string $projectId, array $input): array
+    public function create(User $user, string $projectId, array $input, array $photos = []): array
     {
         $project = $this->projects->findForUser($user, $projectId);
         $unit = $this->normalizeUnit($input['unit']);
@@ -30,33 +32,49 @@ class IncidentService
             abort(400, 'La fecha del avance debe estar dentro del período de la obra.');
         }
 
-        $incident = ProjectIncident::query()->create([
-            'id' => (string) Str::uuid(),
-            'projectId' => $project->id,
-            'reportedById' => $user->id,
-            'title' => trim($input['title']),
-            'reason' => trim($input['reason']),
-            'discoveredAt' => $input['discoveredAt'],
-            'proposedCategory' => trim($input['proposedCategory']),
-            'proposedDescription' => trim($input['proposedDescription']),
-            'unit' => $unit,
-            'quantity' => round((float) $input['quantity'], 4),
-            'status' => 'reported',
-            'reviewObservation' => null,
-            'reviewedById' => null,
-            'budgetItemId' => null,
-            'createdAt' => now(),
-            'reviewedAt' => null,
-        ]);
+        $incident = DB::transaction(function () use ($user, $project, $input, $unit, $photos): ProjectIncident {
+            $incident = ProjectIncident::query()->create([
+                'id' => (string) Str::uuid(),
+                'projectId' => $project->id,
+                'reportedById' => $user->id,
+                'title' => trim($input['title']),
+                'reason' => trim($input['reason']),
+                'discoveredAt' => $input['discoveredAt'],
+                'severity' => $input['severity'],
+                'proposedCategory' => trim($input['proposedCategory']),
+                'proposedDescription' => trim($input['proposedDescription']),
+                'unit' => $unit,
+                'quantity' => round((float) $input['quantity'], 4),
+                'status' => 'reported',
+                'reviewObservation' => null,
+                'reviewedById' => null,
+                'budgetItemId' => null,
+                'createdAt' => now(),
+                'reviewedAt' => null,
+            ]);
+            foreach ($photos as $index => $photo) {
+                if (! $photo instanceof UploadedFile) {
+                    continue;
+                }
+                ProjectIncidentPhoto::query()->create([
+                    'id' => (string) Str::uuid(),
+                    'mimeType' => $photo->getMimeType(),
+                    'data' => file_get_contents($photo->getRealPath()),
+                    'displayOrder' => $index,
+                    'incidentId' => $incident->id,
+                ]);
+            }
+            return $incident->load(['reporter', 'reviewer', 'budgetItem', 'photos']);
+        });
 
-        return $this->serialize($incident->load(['reporter', 'reviewer', 'budgetItem']));
+        return $this->serialize($incident);
     }
 
     public function list(User $user, string $projectId): array
     {
         $project = $this->projects->findForUser($user, $projectId);
         return ProjectIncident::query()
-            ->with(['reporter', 'reviewer', 'budgetItem'])
+            ->with(['reporter', 'reviewer', 'budgetItem', 'photos'])
             ->where('projectId', $project->id)
             ->latest('createdAt')
             ->get()
@@ -91,7 +109,7 @@ class IncidentService
             }
             $current->save();
 
-            return $current->load(['reporter', 'reviewer', 'budgetItem']);
+            return $current->load(['reporter', 'reviewer', 'budgetItem', 'photos']);
         });
 
         return $this->serialize($incident);
@@ -135,6 +153,7 @@ class IncidentService
             'title' => $incident->title,
             'reason' => $incident->reason,
             'discoveredAt' => $incident->discoveredAt->format('Y-m-d'),
+            'severity' => $incident->severity,
             'proposedCategory' => $incident->proposedCategory,
             'proposedDescription' => $incident->proposedDescription,
             'unit' => $incident->unit,
@@ -145,9 +164,23 @@ class IncidentService
             'reviewedBy' => $incident->reviewer ? ['id' => $incident->reviewer->id, 'fullName' => $incident->reviewer->fullName] : null,
             'budgetItemId' => $incident->budgetItemId,
             'approvedAdditionalDays' => (int) $incident->approvedAdditionalDays,
+            'photos' => $incident->photos->map(fn (ProjectIncidentPhoto $photo): array => [
+                'id' => $photo->id,
+                'url' => '/projects/'.$incident->projectId.'/incidents/'.$incident->id.'/photos/'.$photo->id,
+            ])->all(),
             'createdAt' => $incident->createdAt->toISOString(),
             'reviewedAt' => $incident->reviewedAt?->toISOString(),
         ];
+    }
+
+    public function photo(User $user, string $projectId, string $incidentId, string $photoId): ProjectIncidentPhoto
+    {
+        $project = $this->projects->findForUser($user, $projectId);
+        $photo = ProjectIncidentPhoto::query()->whereKey($photoId)->where('incidentId', $incidentId)->first();
+        if (! $photo || ! ProjectIncident::query()->whereKey($incidentId)->where('projectId', $project->id)->exists()) {
+            throw new NotFoundHttpException('No se encontró la fotografía.');
+        }
+        return $photo;
     }
 
     private function normalizeUnit(string $unit): string

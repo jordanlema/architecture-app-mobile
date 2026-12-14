@@ -1,10 +1,14 @@
 import { z } from 'zod';
 
+import type { LocalPhoto } from '@/lib/media/local-photo.interface';
+import { INCIDENT_SEVERITIES } from '@/modules/incidents/constants/incident.constants';
+
 const incidentSchema = z.object({
   id: z.string().min(1),
   title: z.string(),
   reason: z.string(),
   discoveredAt: z.iso.date(),
+  severity: z.enum(INCIDENT_SEVERITIES),
   proposedCategory: z.string(),
   proposedDescription: z.string(),
   unit: z.string(),
@@ -15,6 +19,7 @@ const incidentSchema = z.object({
   reviewedBy: z.object({ id: z.string(), fullName: z.string() }).nullable(),
   budgetItemId: z.string().nullable(),
   approvedAdditionalDays: z.number().int().nonnegative().default(0),
+  photos: z.array(z.object({ id: z.string().min(1), url: z.string().min(1) })),
   createdAt: z.string(),
   reviewedAt: z.string().nullable(),
 });
@@ -24,6 +29,7 @@ export const createIncidentSchema = z.object({
   title: z.string().trim().min(2, 'Escribe el nombre del imprevisto').max(160),
   reason: z.string().trim().min(2, 'Describe qué ocurrió').max(2000),
   discoveredAt: z.iso.date('Usa una fecha válida'),
+  severity: z.enum(INCIDENT_SEVERITIES, 'Selecciona la gravedad del imprevisto'),
   proposedCategory: z.string().trim().min(1, 'Indica la categoría').max(120),
   proposedDescription: z.string().trim().min(1, 'Indica el rubro').max(240),
   unit: z.string().trim().min(1, 'Indica la unidad').max(20),
@@ -44,4 +50,8 @@ export const reviewIncidentSchema = z.discriminatedUnion('decision', [
 export type Incident = z.infer<typeof incidentSchema>;
 export type CreateIncidentInput = z.input<typeof createIncidentSchema>;
 export type CreateIncidentPayload = Omit<z.output<typeof createIncidentSchema>, 'quantity'> & { quantity: number };
+export interface CreateIncidentSubmission {
+  input: CreateIncidentPayload;
+  photos: LocalPhoto[];
+}
 export type ReviewIncidentPayload = z.output<typeof reviewIncidentSchema>;

@@ -1,14 +1,17 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
+import type { LocalPhoto } from '@/lib/media/local-photo.interface';
 import { IncidentForm } from '@/modules/incidents/components/IncidentForm';
 import { useCreateIncident } from '@/modules/incidents/hooks/mutations/useCreateIncident';
 import { useProjectStartDate } from '@/modules/progress/hooks/queries/useProjectStartDate';
 import { BackButton } from '@/shared/components/BackButton';
 
 export function NewIncidentScreen() {
+  const [photos, setPhotos] = useState<LocalPhoto[]>([]);
   const router = useRouter();
   const styles = useThemedStyles(createStyles);
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
@@ -21,7 +24,12 @@ export function NewIncidentScreen() {
       <IncidentForm
         projectStartDate={projectStartDate}
         isSubmitting={createIncident.isPending}
-        onSubmit={(input) => createIncident.mutate(input, { onSuccess: () => router.back() })}
+        photos={photos}
+        onPhotosChange={setPhotos}
+        onSubmit={(input) => createIncident.mutate(
+          { input, photos },
+          { onSuccess: () => router.back() },
+        )}
       />
     </ScrollView>
   );

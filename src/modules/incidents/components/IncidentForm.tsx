@@ -3,30 +3,35 @@ import { Controller, useForm } from 'react-hook-form';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { toLocalDateString } from '@/lib/calendar-date';
+import type { LocalPhoto } from '@/lib/media/local-photo.interface';
 import { fontSize, radius, spacing, useThemeColors, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
-import { INCIDENT_UNITS } from '@/modules/incidents/constants/incident.constants';
+import { INCIDENT_MAX_PHOTOS, INCIDENT_PHOTO_PERMISSION_MESSAGE, INCIDENT_SEVERITY_LABELS, INCIDENT_SEVERITIES, INCIDENT_UNITS } from '@/modules/incidents/constants/incident.constants';
 import { createIncidentSchema } from '@/modules/incidents/schemas/incident.schema';
 import type { CreateIncidentInput, CreateIncidentPayload } from '@/modules/incidents/schemas/incident.schema';
 import { FormDateField } from '@/shared/components/FormDateField';
 import { FormTextField } from '@/shared/components/FormTextField';
 import { ChipSelect } from '@/shared/components/ChipSelect';
+import { PhotoAttachmentsField } from '@/shared/components/PhotoAttachmentsField';
 
 const UNIT_OPTIONS = INCIDENT_UNITS.map((value) => ({ value, label: value }));
+const SEVERITY_OPTIONS = INCIDENT_SEVERITIES.map((value) => ({ value, label: INCIDENT_SEVERITY_LABELS[value] }));
 
 interface IncidentFormProps {
   projectStartDate?: string;
   isSubmitting: boolean;
+  photos: LocalPhoto[];
+  onPhotosChange: (photos: LocalPhoto[]) => void;
   onSubmit: (input: CreateIncidentPayload) => void;
 }
 
-export function IncidentForm({ projectStartDate, isSubmitting, onSubmit }: IncidentFormProps) {
+export function IncidentForm({ projectStartDate, isSubmitting, photos, onPhotosChange, onSubmit }: IncidentFormProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const today = toLocalDateString(new Date());
   const { control, handleSubmit } = useForm<CreateIncidentInput, unknown, CreateIncidentPayload>({
     resolver: zodResolver(createIncidentSchema),
-    defaultValues: { title: '', reason: '', discoveredAt: today, proposedCategory: '', proposedDescription: '', unit: 'm2', quantity: '' },
+    defaultValues: { title: '', reason: '', discoveredAt: today, severity: 'medium', proposedCategory: '', proposedDescription: '', unit: 'm2', quantity: '' },
   });
   return (
     <View style={styles.form}>
@@ -36,6 +41,20 @@ export function IncidentForm({ projectStartDate, isSubmitting, onSubmit }: Incid
         <FormTextField control={control} name="title" label="Nombre del imprevisto" maxLength={160} />
         <FormTextField control={control} name="reason" label="Qué ocurrió" multiline maxLength={2000} />
         <FormDateField control={control} name="discoveredAt" label="Fecha en que se detectó" minDate={projectStartDate} maxDate={today} />
+        <Controller control={control} name="severity" render={({ field, fieldState }) => (
+          <View style={styles.unitField}>
+            <Text style={styles.label}>Gravedad</Text>
+            <ChipSelect placeholder="Selecciona la gravedad" options={SEVERITY_OPTIONS} value={field.value} onChange={(value) => field.onChange(value ?? 'medium')} />
+            {fieldState.error && <Text style={styles.error}>{fieldState.error.message}</Text>}
+          </View>
+        )} />
+        <PhotoAttachmentsField
+          photos={photos}
+          maxPhotos={INCIDENT_MAX_PHOTOS}
+          label="Fotos de evidencia (opcional)"
+          permissionMessage={INCIDENT_PHOTO_PERMISSION_MESSAGE}
+          onChange={onPhotosChange}
+        />
       </View>
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Rubro propuesto</Text>
