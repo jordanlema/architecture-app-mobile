@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'accepted' => 'El campo :attribute debe ser aceptado.',
+    'array' => 'El campo :attribute debe ser una lista válida.',
+    'between' => ['numeric' => 'El campo :attribute debe estar entre :min y :max.', 'file' => 'El archivo :attribute debe pesar entre :min y :max kilobytes.', 'string' => 'El campo :attribute debe tener entre :min y :max caracteres.', 'array' => 'El campo :attribute debe tener entre :min y :max elementos.'],
+    'date' => 'El campo :attribute debe contener una fecha válida.',
+    'date_format' => 'El campo :attribute debe tener el formato :format.',
+    'decimal' => 'El campo :attribute debe tener :decimal decimales.',
+    'email' => 'El campo :attribute debe ser un correo válido.',
+    'file' => 'El campo :attribute debe ser un archivo.',
+    'gt' => ['numeric' => 'El campo :attribute debe ser mayor que :value.', 'file' => 'El archivo :attribute debe superar :value kilobytes.', 'string' => 'El campo :attribute debe tener más de :value caracteres.', 'array' => 'El campo :attribute debe tener más de :value elementos.'],
+    'in' => 'El valor seleccionado para :attribute no es válido.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => ['numeric' => 'El campo :attribute no puede ser mayor que :max.', 'file' => 'El archivo :attribute no puede superar :max kilobytes.', 'string' => 'El campo :attribute no puede superar :max caracteres.', 'array' => 'El campo :attribute no puede tener más de :max elementos.'],
+    'mimetypes' => 'El archivo :attribute debe tener uno de estos formatos: :values.',
+    'min' => ['numeric' => 'El campo :attribute debe ser al menos :min.', 'file' => 'El archivo :attribute debe pesar al menos :min kilobytes.', 'string' => 'El campo :attribute debe tener al menos :min caracteres.', 'array' => 'El campo :attribute debe tener al menos :min elementos.'],
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'uuid' => 'El campo :attribute debe ser un identificador válido.',
+    'regex' => 'El formato del campo :attribute no es válido.',
+    'attributes' => [
+        'email' => 'correo', 'password' => 'contraseña', 'mfaCode' => 'código de autenticación', 'code' => 'código de autenticación',
+        'challengeToken' => 'código temporal', 'fullName' => 'nombre completo', 'residentId' => 'residente',
+        'name' => 'nombre de la obra', 'location' => 'ubicación', 'client' => 'contratante', 'startDate' => 'fecha de inicio',
+        'durationDays' => 'plazo de ejecución', 'totalBudget' => 'presupuesto', 'file' => 'archivo', 'quantity' => 'cantidad',
+        'recordedAt' => 'fecha del avance', 'photos' => 'fotografías', 'unitPrice' => 'precio unitario', 'observation' => 'observación',
+    ],
+];

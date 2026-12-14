@@ -1,4 +1,28 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: local
+      APP_DEBUG: 'true'
+      APP_URL: http://localhost:3000
+      DB_CONNECTION: pgsql
+      DATABASE_URL: postgres://architecture:architecture@database:5432/architecture
+      TOKEN_TTL_MINUTES: '15'
+    ports:
+      - '3000:8000'
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'php -r "exit(@file_get_contents(\"http://127.0.0.1:8000/api/health\") === false ? 1 : 0);"']
+      interval: 10s
+      timeout: 3s
+      retries: 10
   database:
     image: postgres:17-alpine
     restart: unless-stopped
@@ -7,7 +31,7 @@ services:
       POSTGRES_USER: architecture
       POSTGRES_PASSWORD: architecture
     ports:
-      - '5432:5432'
+      - '5433:5432'
     volumes:
       - architecture_postgres:/var/lib/postgresql/data
     healthcheck:

@@ -1,0 +1,13 @@
+.env
+.env.*
+vendor/
+node_modules/
+dist/
+coverage/
+src/
+test/
+package.json
+package-lock.json
+tsconfig*.json
+nest-cli.json
+bootstrap/cache/*.php
