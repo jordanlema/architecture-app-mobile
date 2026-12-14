@@ -72,8 +72,7 @@ class ResidentService
     public function show(User $owner, string $residentId): array
     {
         $resident = $this->findOwned($owner, $residentId);
-
-        return ['id' => $resident->id, 'fullName' => $resident->fullName, 'email' => $resident->email];
+        return $this->summary($resident);
     }
 
     public function assign(User $owner, string $projectId, string $residentId): void

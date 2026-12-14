@@ -4,6 +4,7 @@ import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-nativ
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { ResidentActivityCard } from '@/modules/residents/components/ResidentActivityCard';
+import { ResidentAssignedProjects } from '@/modules/residents/components/ResidentAssignedProjects';
 import { useResident } from '@/modules/residents/hooks/queries/useResident';
 import { useResidentActivity } from '@/modules/residents/hooks/queries/useResidentActivity';
 import { BackButton } from '@/shared/components/BackButton';
@@ -41,7 +42,12 @@ export function ResidentActivityScreen() {
           refreshing={activity.isRefetching}
           onRefresh={() => void activity.refetch()}
           onEndReached={() => loadNextPage(activity)}
-          ListHeaderComponent={<Text style={styles.section}>Actividad reciente</Text>}
+          ListHeaderComponent={(
+            <View style={styles.listHeader}>
+              {resident && <ResidentAssignedProjects projects={resident.projects} onOpenProject={(projectId) => router.push(`/projects/${projectId}`)} />}
+              <Text style={styles.section}>Actividad reciente</Text>
+            </View>
+          )}
           ListEmptyComponent={<Text style={styles.empty}>Este residente aún no registra avances en las obras asignadas.</Text>}
           ListFooterComponent={activity.isFetchingNextPage ? <ActivityIndicator /> : undefined}
           renderItem={({ item }) => <ResidentActivityCard activity={item} />}
@@ -58,6 +64,7 @@ function createStyles(colors: ThemeColors) {
     identity: { flex: 1, gap: spacing.xs },
     loader: { flex: 1 },
     list: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xxxl * 2, gap: spacing.md, flexGrow: 1 },
+    listHeader: { gap: spacing.lg },
     title: { fontSize: fontSize.section, fontWeight: '700', color: colors.text },
     section: { fontSize: fontSize.bodyLg, fontWeight: '600', marginTop: spacing.sm, color: colors.text },
     caption: { color: colors.muted },

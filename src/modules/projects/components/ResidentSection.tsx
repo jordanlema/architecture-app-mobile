@@ -10,9 +10,10 @@ interface ResidentSectionProps {
   isSaving: boolean;
   onAssign: (residentId: string) => void;
   onRemove: () => void;
+  onCreateResident: () => void;
 }
 
-export function ResidentSection({ resident, availableResidents, isSaving, onAssign, onRemove }: ResidentSectionProps) {
+export function ResidentSection({ resident, availableResidents, isSaving, onAssign, onRemove, onCreateResident }: ResidentSectionProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   return (
@@ -27,10 +28,16 @@ export function ResidentSection({ resident, availableResidents, isSaving, onAssi
         </Pressable>
       )}
 
-      <Text style={styles.subtitle}>{resident ? 'Reemplazar por' : 'Asignar residente'}</Text>
+      <Text style={styles.subtitle}>{resident ? 'Reemplazar por' : 'Asignar un residente a esta obra'}</Text>
+      <Text style={styles.caption}>El arquitecto asigna aquí a un residente creado desde Personal. Un residente puede estar a cargo de varias obras.</Text>
       {isSaving && <ActivityIndicator color={colors.primary} />}
       {!isSaving && availableResidents.length === 0 && (
-        <Text style={styles.caption}>No tienes otros residentes. Un residente puede estar a cargo de varias obras.</Text>
+        <>
+          <Text style={styles.caption}>No hay residentes disponibles. Crea uno con tu cuenta para poder asignarlo a esta obra.</Text>
+          <Pressable onPress={onCreateResident} accessibilityRole="button" style={styles.assignButton}>
+            <Text style={styles.assignLabel}>Crear residente</Text>
+          </Pressable>
+        </>
       )}
       {!isSaving && availableResidents.map((available) => (
         <View key={available.id} style={styles.row}>

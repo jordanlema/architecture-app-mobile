@@ -28,10 +28,9 @@ export const residentActivitySchema = z.object({
 });
 
 export const residentListResponseSchema = z.object({ data: z.array(residentSchema) });
+export const residentResponseSchema = z.object({ data: residentSchema });
 
 export const availableResidentListResponseSchema = z.object({ data: z.array(residentContactSchema) });
-
-export const residentContactResponseSchema = z.object({ data: residentContactSchema });
 
 export const residentCreatedResponseSchema = z.object({ data: residentSchema, message: z.string() });
 

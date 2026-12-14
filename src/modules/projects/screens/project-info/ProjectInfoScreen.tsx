@@ -56,6 +56,7 @@ export function ProjectInfoScreen() {
         isSaving={resident.isSaving}
         onAssign={resident.assign}
         onRemove={resident.remove}
+        onCreateResident={() => router.push('/residents/new')}
       />
       {project.budget.hasBudget && (isDeleting
         ? <ActivityIndicator color={colors.danger} />
