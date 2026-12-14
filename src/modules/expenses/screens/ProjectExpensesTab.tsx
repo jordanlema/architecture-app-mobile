@@ -8,6 +8,8 @@ import { ExpenseSummaryCard } from '@/modules/expenses/components/ExpenseSummary
 import { useReviewExpense } from '@/modules/expenses/hooks/mutations/useReviewExpense';
 import { useExpenseSummary } from '@/modules/expenses/hooks/queries/useExpenseSummary';
 import { useExpenses } from '@/modules/expenses/hooks/queries/useExpenses';
+import { useProjectDetail } from '@/modules/projects/hooks/queries/useProjectDetail';
+import type { ProjectDetail } from '@/modules/projects/interfaces/project-detail.interface';
 import type { ReviewExpenseInput } from '@/modules/expenses/schemas/expense.schema';
 import { LoadErrorState } from '@/shared/components/LoadErrorState';
 
@@ -20,6 +22,7 @@ export function ProjectExpensesTab({ projectId }: ProjectExpensesTabProps) {
   const canReview = useSessionStore(selectIsArchitect);
   const expenses = useExpenses(projectId);
   const summary = useExpenseSummary(projectId);
+  const project = useProjectDetail(projectId);
   const review = useReviewExpense(projectId);
 
   if (expenses.isLoading) return <ActivityIndicator style={styles.loader} />;
@@ -34,7 +37,7 @@ export function ProjectExpensesTab({ projectId }: ProjectExpensesTabProps) {
       keyExtractor={(expense) => expense.id}
       refreshing={expenses.isRefetching}
       onRefresh={() => void expenses.refetch()}
-      ListHeaderComponent={canReview ? <SummaryHeader isLoading={summary.isLoading} summary={summary.data} /> : <View />}
+      ListHeaderComponent={canReview ? <SummaryHeader isLoading={summary.isLoading} summary={summary.data} project={project.data} /> : <View />}
       ListEmptyComponent={<Text style={styles.empty}>Todavía no hay gastos registrados en esta obra.</Text>}
       renderItem={({ item }) => (
         <ExpenseCard
@@ -48,9 +51,9 @@ export function ProjectExpensesTab({ projectId }: ProjectExpensesTabProps) {
   );
 }
 
-function SummaryHeader({ isLoading, summary }: { isLoading: boolean; summary?: ReturnType<typeof useExpenseSummary>['data'] }) {
+function SummaryHeader({ isLoading, summary, project }: { isLoading: boolean; summary?: ReturnType<typeof useExpenseSummary>['data']; project?: ProjectDetail }) {
   if (isLoading) return <ActivityIndicator />;
-  return summary ? <ExpenseSummaryCard summary={summary} /> : null;
+  return summary ? <ExpenseSummaryCard summary={summary} project={project} /> : null;
 }
 
 function createStyles(colors: ThemeColors) {

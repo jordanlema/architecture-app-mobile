@@ -5,13 +5,14 @@ import { fontSize, radius, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { INCIDENT_STATUS_LABELS } from '@/modules/incidents/constants/incident.constants';
 import type { Incident } from '@/modules/incidents/schemas/incident.schema';
+import type { ReviewIncidentPayload } from '@/modules/incidents/schemas/incident.schema';
 import { IncidentReviewActions } from '@/modules/incidents/components/IncidentReviewActions';
 
 interface IncidentCardProps {
   incident: Incident;
   canReview: boolean;
   isReviewing: boolean;
-  onReview: (incidentId: string, input: { decision: 'approve'; unitPrice: number } | { decision: 'reject'; observation: string }) => void;
+  onReview: (incidentId: string, input: ReviewIncidentPayload) => void;
 }
 
 export function IncidentCard({ incident, canReview, isReviewing, onReview }: IncidentCardProps) {
@@ -21,10 +22,15 @@ export function IncidentCard({ incident, canReview, isReviewing, onReview }: Inc
     <View style={styles.card}>
       <View style={styles.heading}>
         <Text style={styles.title}>{incident.title}</Text>
-        <Text style={styles.status}>{INCIDENT_STATUS_LABELS[incident.status]}</Text>
+        <View style={[styles.statusBadge, incident.status === 'budgeted' ? styles.approvedBadge : undefined, incident.status === 'rejected' ? styles.rejectedBadge : undefined]}>
+          <Text style={[styles.status, incident.status === 'budgeted' ? styles.approvedText : undefined, incident.status === 'rejected' ? styles.rejectedText : undefined]}>{INCIDENT_STATUS_LABELS[incident.status]}</Text>
+        </View>
       </View>
-      <Text style={styles.detail}>{incident.proposedCategory} · {incident.proposedDescription}</Text>
+      <Text style={styles.rubro}>{incident.proposedCategory} · {incident.proposedDescription}</Text>
       <Text style={styles.detail}>{incident.quantity} {incident.unit} · Detectado el {incident.discoveredAt}</Text>
+      {incident.status === 'budgeted' && incident.approvedAdditionalDays > 0 && (
+        <Text style={styles.impact}>{incident.approvedAdditionalDays} días añadidos al plazo proyectado</Text>
+      )}
       <Text style={styles.reason}>{incident.reason}</Text>
       <Text style={styles.caption}>Reportado por {incident.reportedBy?.fullName ?? 'Usuario'}</Text>
       {incident.reviewObservation && <Text style={styles.observation}>Observación: {incident.reviewObservation}</Text>}
@@ -33,7 +39,7 @@ export function IncidentCard({ incident, canReview, isReviewing, onReview }: Inc
           <Pressable onPress={() => setIsReviewOpen((value) => !value)} accessibilityRole="button" style={styles.reviewToggle}>
             <Text style={styles.reviewToggleLabel}>{isReviewOpen ? 'Cerrar revisión' : 'Revisar imprevisto'}</Text>
           </Pressable>
-          {isReviewOpen && <IncidentReviewActions incidentId={incident.id} isSubmitting={isReviewing} onReview={onReview} />}
+          {isReviewOpen && <IncidentReviewActions incidentId={incident.id} quantity={incident.quantity} unit={incident.unit} isSubmitting={isReviewing} onReview={onReview} />}
         </>
       )}
     </View>
@@ -43,9 +49,16 @@ export function IncidentCard({ incident, canReview, isReviewing, onReview }: Inc
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: { padding: spacing.md, gap: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-    heading: { gap: spacing.xs },
-    title: { fontSize: fontSize.bodyLg, fontWeight: '700', color: colors.text },
+    heading: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm },
+    title: { flex: 1, fontSize: fontSize.bodyLg, fontWeight: '700', color: colors.text },
+    statusBadge: { borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, backgroundColor: colors.primarySurface },
+    approvedBadge: { backgroundColor: colors.successSurface },
+    rejectedBadge: { backgroundColor: colors.errorBackground },
     status: { color: colors.primary, fontSize: fontSize.caption, fontWeight: '600' },
+    approvedText: { color: colors.success },
+    rejectedText: { color: colors.errorText },
+    rubro: { color: colors.text, fontSize: fontSize.label, fontWeight: '600' },
+    impact: { color: colors.success, fontSize: fontSize.caption, fontWeight: '600' },
     detail: { color: colors.text, fontSize: fontSize.label },
     reason: { color: colors.text },
     caption: { color: colors.muted, fontSize: fontSize.caption },

@@ -84,7 +84,10 @@ class IncidentService
             $current->reviewObservation = trim($input['observation'] ?? '') ?: null;
             $current->status = $input['decision'] === 'approve' ? 'budgeted' : 'rejected';
             if ($input['decision'] === 'approve') {
-                $current->budgetItemId = $this->addApprovedItem($project->id, $current, $input['unitPrice'] ?? null);
+                $unitPrice = $input['unitPrice'] ?? null;
+                $current->approvedAdditionalDays = (int) ($input['additionalDays'] ?? 0);
+                $current->approvedUnitPrice = $unitPrice;
+                $current->budgetItemId = $this->addApprovedItem($project->id, $current, $unitPrice);
             }
             $current->save();
 
@@ -141,6 +144,7 @@ class IncidentService
             'reportedBy' => $incident->reporter ? ['id' => $incident->reporter->id, 'fullName' => $incident->reporter->fullName] : null,
             'reviewedBy' => $incident->reviewer ? ['id' => $incident->reviewer->id, 'fullName' => $incident->reviewer->fullName] : null,
             'budgetItemId' => $incident->budgetItemId,
+            'approvedAdditionalDays' => (int) $incident->approvedAdditionalDays,
             'createdAt' => $incident->createdAt->toISOString(),
             'reviewedAt' => $incident->reviewedAt?->toISOString(),
         ];

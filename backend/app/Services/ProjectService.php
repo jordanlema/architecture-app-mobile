@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Budget;
 use App\Models\Project;
+use App\Models\ProjectIncident;
 use App\Models\User;
 use App\Support\Messages;
 use Illuminate\Database\Eloquent\Builder;
@@ -42,6 +43,9 @@ class ProjectService
         $items = $budget?->categories->flatMap(fn ($category) => $category->items) ?? collect();
         $total = $items->sum(fn ($item) => $this->itemTotal((float) $item->quantity, (float) $item->unitPrice));
         $startDate = $project->startDate->copy()->startOfDay();
+        $approvedIncidents = ProjectIncident::query()->where('projectId', $project->id)->where('status', 'budgeted');
+        $approvedAdditionalDays = (int) (clone $approvedIncidents)->sum('approvedAdditionalDays');
+        $approvedAdditionalBudget = $this->approvedIncidentBudget($project);
 
         return [
             'id' => $project->id,
@@ -52,6 +56,10 @@ class ProjectService
             'startDate' => $project->startDate->format('Y-m-d'),
             'durationDays' => $project->durationDays,
             'estimatedEndDate' => $startDate->addDays($project->durationDays - 1)->format('Y-m-d'),
+            'approvedAdditionalDays' => $approvedAdditionalDays,
+            'revisedDurationDays' => $project->durationDays + $approvedAdditionalDays,
+            'revisedEstimatedEndDate' => $project->startDate->copy()->startOfDay()->addDays($project->durationDays + $approvedAdditionalDays - 1)->format('Y-m-d'),
+            'revisedContractBudget' => round((float) $project->totalBudget + $approvedAdditionalBudget, 2),
             'totalBudget' => (float) $project->totalBudget,
             'createdAt' => $project->createdAt->toISOString(),
             'resident' => $project->resident ? [
@@ -59,7 +67,11 @@ class ProjectService
                 'fullName' => $project->resident->fullName,
                 'email' => $project->resident->email,
             ] : null,
-            'budget' => ['hasBudget' => $budget !== null, 'total' => round($total, 2)],
+            'budget' => [
+                'hasBudget' => $budget !== null,
+                'total' => round($total, 2),
+                'approvedIncidentAdditions' => round($approvedAdditionalBudget, 2),
+            ],
         ];
     }
 
@@ -116,7 +128,8 @@ class ProjectService
             ->selectRaw('COALESCE(SUM(LEAST(versions.quantity, items.quantity) * items."unitPrice"), 0) AS value')
             ->selectRaw('MAX(versions."recordedAt") AS last_progress_at')
             ->first();
-        $budget = (float) $project->totalBudget;
+        $approvedAdditionalBudget = $this->approvedIncidentBudget($project);
+        $budget = (float) $project->totalBudget + $approvedAdditionalBudget;
         $progress = $budget > 0 ? round(((float) $latest->value / $budget) * 100, 0) : 0;
 
         return [
@@ -133,5 +146,12 @@ class ProjectService
     private function itemTotal(float $quantity, float $unitPrice): float
     {
         return round($quantity * $unitPrice, 2);
+    }
+
+    private function approvedIncidentBudget(Project $project): float
+    {
+        return ProjectIncident::query()->where('projectId', $project->id)->where('status', 'budgeted')
+            ->get(['quantity', 'approvedUnitPrice'])
+            ->sum(fn (ProjectIncident $incident) => $this->itemTotal((float) $incident->quantity, (float) $incident->approvedUnitPrice));
     }
 }

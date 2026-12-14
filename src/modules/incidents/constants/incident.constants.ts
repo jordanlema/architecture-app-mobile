@@ -5,6 +5,6 @@ export const INCIDENT_UNITS = [
 
 export const INCIDENT_STATUS_LABELS = {
   reported: 'Pendiente de revisión',
-  budgeted: 'Incorporado al presupuesto',
+  budgeted: 'Aprobado por arquitecto',
   rejected: 'Rechazado',
 } as const;

@@ -4,5 +4,6 @@ import type { ProjectDetail } from '@/modules/projects/interfaces/project-detail
 const MONEY_TOLERANCE = 0.01;
 
 export function budgetDiffersFromContract({ budget, totalBudget }: ProjectDetail): boolean {
-  return budget.hasBudget && Math.abs(budget.total - totalBudget) > MONEY_TOLERANCE;
+  const originalBudget = budget.total - budget.approvedIncidentAdditions;
+  return budget.hasBudget && Math.abs(originalBudget - totalBudget) > MONEY_TOLERANCE;
 }

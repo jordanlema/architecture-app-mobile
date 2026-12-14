@@ -12,6 +12,8 @@ class ProjectIncident extends UuidModel
     {
         return [
             'quantity' => 'decimal:4',
+            'approvedUnitPrice' => 'decimal:4',
+            'approvedAdditionalDays' => 'integer',
             'discoveredAt' => 'date:Y-m-d',
             'createdAt' => 'immutable_datetime',
             'reviewedAt' => 'immutable_datetime',

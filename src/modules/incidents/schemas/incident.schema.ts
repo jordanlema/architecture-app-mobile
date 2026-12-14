@@ -14,6 +14,7 @@ const incidentSchema = z.object({
   reportedBy: z.object({ id: z.string(), fullName: z.string() }).nullable(),
   reviewedBy: z.object({ id: z.string(), fullName: z.string() }).nullable(),
   budgetItemId: z.string().nullable(),
+  approvedAdditionalDays: z.number().int().nonnegative().default(0),
   createdAt: z.string(),
   reviewedAt: z.string().nullable(),
 });
@@ -33,7 +34,9 @@ export const createIncidentSchema = z.object({
 export const reviewIncidentSchema = z.discriminatedUnion('decision', [
   z.object({ decision: z.literal('approve'), unitPrice: z.string().trim()
     .regex(/^\d+(\.\d{1,4})?$/, 'Ingresa un precio válido')
-    .transform(Number).refine((value) => value >= 0, 'El precio no puede ser negativo') }),
+    .transform(Number).refine((value) => value >= 0, 'El precio no puede ser negativo'),
+    additionalDays: z.string().trim().regex(/^\d+$/, 'Ingresa un número entero de días')
+      .transform(Number).refine((value) => value <= 3650, 'El plazo adicional no puede superar 10 años') }),
   z.object({ decision: z.literal('reject'), observation: z.string().trim()
     .min(2, 'Escribe la observación').max(2000) }),
 ]);

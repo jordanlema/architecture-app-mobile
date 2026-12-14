@@ -46,11 +46,14 @@ class IncidentController extends Controller
             'decision' => ['required', 'in:approve,reject'],
             'observation' => ['nullable', 'string', 'max:2000'],
             'unitPrice' => ['sometimes', 'numeric', 'min:0', 'decimal:0,4'],
+            'additionalDays' => ['sometimes', 'integer', 'min:0', 'max:3650'],
         ], [
             'decision.in' => 'Selecciona una decisión válida.',
             'observation.required' => Messages::INCIDENT_REVIEW_REQUIRED,
             'unitPrice.numeric' => 'Ingresa un precio unitario válido.',
             'unitPrice.min' => 'El precio unitario no puede ser negativo.',
+            'additionalDays.integer' => 'Los días adicionales deben ser un número entero.',
+            'additionalDays.max' => 'El plazo adicional no puede superar 10 años.',
         ]);
 
         return ApiResponse::success($this->incidents->review($request->user(), $projectId, $incidentId, $input), Messages::INCIDENT_REVIEWED, 201);
