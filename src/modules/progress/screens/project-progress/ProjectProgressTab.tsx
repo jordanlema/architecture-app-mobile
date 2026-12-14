@@ -6,8 +6,9 @@ import { useIsOnline } from '@/lib/query/useIsOnline';
 import { fontSize, spacing, useThemedStyles } from '@/lib/theme';
 import type { ThemeColors } from '@/lib/theme';
 import { ProgressEntryCard } from '@/modules/progress/components/ProgressEntryCard';
-import { PendingProgressSection } from '@/modules/progress/components/PendingProgressSection';
+import { ProgressEmptyState } from '@/modules/progress/components/ProgressEmptyState';
 import { ProgressFiltersBar } from '@/modules/progress/components/ProgressFiltersBar';
+import { PendingProgressSection } from '@/modules/progress/components/PendingProgressSection';
 import { useDiscardPendingProgress } from '@/modules/progress/hooks/mutations/useDiscardPendingProgress';
 import { usePendingProgress } from '@/modules/progress/hooks/queries/usePendingProgress';
 import { useProgressFilterOptions } from '@/modules/progress/hooks/queries/useProgressFilterOptions';
@@ -32,7 +33,7 @@ export function ProjectProgressTab({ projectId }: ProjectProgressTabProps) {
   const { data: pendingEntries } = usePendingProgress((entries) => entries.filter((entry) => entry.projectId === projectId));
   const discardPending = useDiscardPendingProgress();
   const isOnline = useIsOnline();
-  const emptyMessage = isOnline ? 'No hay avances con estos filtros.' : OFFLINE_MESSAGES.required;
+  const hasActiveFilters = Object.values(filters).some(Boolean);
 
   return (
     <SectionList
@@ -58,7 +59,9 @@ export function ProjectProgressTab({ projectId }: ProjectProgressTabProps) {
       ListEmptyComponent={
         timeline.isLoading
           ? <ActivityIndicator />
-          : <Text style={styles.caption}>{emptyMessage}</Text>
+          : isOnline
+            ? <ProgressEmptyState hasActiveFilters={hasActiveFilters} onClearFilters={() => setFilters({})} />
+            : <Text style={styles.caption}>{OFFLINE_MESSAGES.required}</Text>
       }
       ListFooterComponent={timeline.isFetchingNextPage ? <ActivityIndicator /> : undefined}
       renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}
