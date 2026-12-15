@@ -1,7 +1,6 @@
 import { ApiError } from '@/lib/api/error';
 import { loadWithOfflineCopy } from '@/lib/offline/offline-copy.service';
 import { offlineKeys } from '@/lib/offline/offline-keys';
-import { snapshotRepository } from '@/lib/offline/snapshot.repository';
 import { isSameSession, useSessionStore } from '@/lib/session';
 import { getAssignedProjectsAction } from '@/modules/projects/actions/get-assigned-projects.action';
 import { getProjectAction } from '@/modules/projects/actions/get-project.action';
@@ -39,7 +38,8 @@ export async function loadProjectDetail(projectId: string, signal?: AbortSignal)
     });
   } catch (error) {
     if (isProjectAccessDenied(error) && session && isSameSession(session, signal)) {
-      await snapshotRepository.remove(session.userId, offlineKeys.projectDetail(projectId));
+      const { snapshotRepository } = await import('@/lib/offline/snapshot.repository').catch(() => ({ snapshotRepository: null }));
+      await snapshotRepository?.remove(session.userId, offlineKeys.projectDetail(projectId));
     }
     throw error;
   }
