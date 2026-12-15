@@ -6,6 +6,10 @@ import { logout, useSessionStore } from '@/lib/session';
 export const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,
   timeout: 15000,
+  headers: {
+    // Necesario para saltarse la página de advertencia de ngrok en desarrollo.
+    'ngrok-skip-browser-warning': 'true',
+  },
 });
 
 api.interceptors.request.use((config) => {
