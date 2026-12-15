@@ -7,8 +7,8 @@ use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\MfaController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\ProjectController;
-use App\Http\Controllers\ResidentController;
 use App\Http\Controllers\ProjectResidentController;
+use App\Http\Controllers\ResidentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['data' => ['status' => 'ok'], 'message' => 'Operación realizada correctamente.', 'status' => 200]));
@@ -26,6 +26,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/projects/overview', [ProjectController::class, 'overview'])->middleware('role:architect');
     Route::get('/projects', [ProjectController::class, 'index'])->middleware('role:architect');
     Route::post('/projects', [ProjectController::class, 'store'])->middleware('role:architect');
+    Route::put('/projects/{projectId}', [ProjectController::class, 'update'])->middleware('role:architect');
+    Route::delete('/projects/{projectId}', [ProjectController::class, 'archive'])->middleware('role:architect');
+    Route::patch('/projects/{projectId}/restore', [ProjectController::class, 'restore'])->middleware('role:architect');
     Route::get('/projects/{projectId}', [ProjectController::class, 'show'])->middleware('role:architect');
 
     Route::post('/residents', [ResidentController::class, 'store'])->middleware('role:architect');

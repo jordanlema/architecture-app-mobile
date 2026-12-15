@@ -31,7 +31,7 @@ return new class extends Migration
 
     private function normalizeRoles(): void
     {
-        if (! Schema::hasTable('users') || ! Schema::hasColumn('users', 'roles')) {
+        if (DB::connection()->getDriverName() !== 'pgsql' || ! Schema::hasTable('users') || ! Schema::hasColumn('users', 'roles')) {
             return;
         }
 

@@ -26,6 +26,46 @@ class ProjectService
         return ['id' => $project->id];
     }
 
+    public function update(User $owner, string $projectId, array $input): void
+    {
+        DB::transaction(function () use ($owner, $projectId, $input): void {
+            $project = Project::query()->where('ownerId', $owner->id)->where('status', '!=', 'archived')->whereKey($projectId)->lockForUpdate()->first();
+            if (! $project) {
+                throw new NotFoundHttpException(Messages::PROJECT_UNAVAILABLE);
+            }
+
+            $project->fill($input)->save();
+        });
+    }
+
+    public function archive(User $owner, string $projectId): void
+    {
+        DB::transaction(function () use ($owner, $projectId): void {
+            $project = $this->findOwnedProjectIncludingArchived($owner, $projectId);
+            if ($project->status === 'archived') {
+                return;
+            }
+
+            $project->archivedFromStatus = $project->status;
+            $project->status = 'archived';
+            $project->save();
+        });
+    }
+
+    public function restore(User $owner, string $projectId): void
+    {
+        DB::transaction(function () use ($owner, $projectId): void {
+            $project = $this->findOwnedProjectIncludingArchived($owner, $projectId);
+            if ($project->status !== 'archived') {
+                return;
+            }
+
+            $project->status = $project->archivedFromStatus ?: 'in_progress';
+            $project->archivedFromStatus = null;
+            $project->save();
+        });
+    }
+
     public function owned(User $owner): array
     {
         return $this->projectList(Project::query()->where('ownerId', $owner->id));
@@ -33,7 +73,7 @@ class ProjectService
 
     public function assigned(User $resident): array
     {
-        return $this->projectList(Project::query()->where('residentId', $resident->id));
+        return $this->projectList(Project::query()->where('residentId', $resident->id)->where('status', '!=', 'archived'));
     }
 
     public function detail(User $owner, string $projectId): array
@@ -51,6 +91,8 @@ class ProjectService
             'id' => $project->id,
             'name' => $project->name,
             'location' => $project->location,
+            'latitude' => $project->latitude,
+            'longitude' => $project->longitude,
             'client' => $project->client,
             'status' => $project->status,
             'startDate' => $project->startDate->format('Y-m-d'),
@@ -80,6 +122,7 @@ class ProjectService
         return Project::query()
             ->with('resident')
             ->where('ownerId', $owner->id)
+            ->where('status', '!=', 'archived')
             ->latest('createdAt')
             ->get()
             ->map(fn (Project $project) => $this->projectOverview($project))
@@ -88,7 +131,7 @@ class ProjectService
 
     public function findOwnedProject(User $owner, string $projectId): Project
     {
-        $project = Project::query()->with('resident')->where('ownerId', $owner->id)->whereKey($projectId)->first();
+        $project = Project::query()->with('resident')->where('ownerId', $owner->id)->where('status', '!=', 'archived')->whereKey($projectId)->first();
         if (! $project) {
             throw new NotFoundHttpException(Messages::PROJECT_UNAVAILABLE);
         }
@@ -98,7 +141,7 @@ class ProjectService
 
     public function findForUser(User $user, string $projectId): Project
     {
-        $query = Project::query()->whereKey($projectId);
+        $query = Project::query()->where('status', '!=', 'archived')->whereKey($projectId);
         if ($user->isArchitect()) {
             $query->where('ownerId', $user->id);
         } elseif ($user->isResident()) {
@@ -113,6 +156,16 @@ class ProjectService
     private function projectList(Builder $query): array
     {
         return $query->latest('createdAt')->get(['id', 'name', 'location', 'status'])->toArray();
+    }
+
+    private function findOwnedProjectIncludingArchived(User $owner, string $projectId): Project
+    {
+        $project = Project::query()->where('ownerId', $owner->id)->whereKey($projectId)->lockForUpdate()->first();
+        if (! $project) {
+            throw new NotFoundHttpException(Messages::PROJECT_UNAVAILABLE);
+        }
+
+        return $project;
     }
 
     private function projectOverview(Project $project): array

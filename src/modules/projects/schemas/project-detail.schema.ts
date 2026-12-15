@@ -6,6 +6,8 @@ import { residentContactSchema } from '@/modules/residents/schemas/resident.sche
 export const projectDetailSchema = projectListItemSchema.extend({
   resident: residentContactSchema.nullable(),
   client: z.string(),
+  latitude: z.number().nullable().default(null),
+  longitude: z.number().nullable().default(null),
   startDate: z.iso.date(),
   durationDays: z.number().int(),
   estimatedEndDate: z.iso.date(),

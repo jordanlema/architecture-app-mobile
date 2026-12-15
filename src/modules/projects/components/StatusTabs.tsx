@@ -7,6 +7,7 @@ import type { ProjectStatus } from '@/modules/projects/interfaces/project.interf
 const TABS: { label: string; value: ProjectStatus }[] = [
   { label: 'En progreso', value: 'in_progress' },
   { label: 'Finalizadas', value: 'completed' },
+  { label: 'Archivadas', value: 'archived' },
 ];
 
 interface StatusTabsProps {

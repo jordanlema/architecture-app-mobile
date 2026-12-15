@@ -15,14 +15,20 @@ final class Messages
     public const MFA_SETUP_STARTED = 'Configuración de autenticación iniciada.';
     public const MFA_ENABLED = 'Autenticación multifactor activada.';
     public const MFA_DISABLED = 'Autenticación multifactor desactivada.';
+
     public const PROJECT_CREATED = 'Obra creada correctamente.';
+    public const PROJECT_UPDATED = 'Obra actualizada correctamente.';
+    public const PROJECT_ARCHIVED = 'Obra archivada correctamente.';
+    public const PROJECT_RESTORED = 'Obra restaurada correctamente.';
     public const PROJECT_UNAVAILABLE = 'La obra no existe o no está disponible.';
+
     public const RESIDENT_CREATED = 'Residente registrado correctamente.';
     public const RESIDENT_ASSIGNED = 'Residente asignado correctamente.';
     public const RESIDENT_REMOVED = 'Residente retirado correctamente.';
     public const RESIDENT_PASSWORD_POLICY = 'Usa al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.';
     public const RESIDENT_PASSWORD_TOO_LONG = 'La contraseña no puede superar 72 bytes UTF-8.';
     public const RESIDENT_DUPLICATE_EMAIL = 'Ya existe una cuenta con ese correo.';
+
     public const BUDGET_EXISTS = 'La obra ya tiene un presupuesto cargado.';
     public const BUDGET_FILE_INVALID = 'No se pudo leer el archivo. Usa una hoja de cálculo XLSX válida.';
     public const BUDGET_HEADER_INVALID = 'El archivo debe incluir categoría, descripción, unidad, cantidad y precio unitario.';
@@ -31,6 +37,7 @@ final class Messages
     public const BUDGET_DELETED = 'Presupuesto eliminado correctamente.';
     public const BUDGET_UNIT_INVALID = 'El presupuesto contiene una unidad no permitida.';
     public const BUDGET_FILE_TOO_LARGE = 'El archivo supera el límite permitido de 10 MB.';
+
     public const INCIDENT_CREATED = 'Imprevisto registrado correctamente.';
     public const INCIDENT_REASON_REQUIRED = 'Describe el imprevisto de la obra.';
     public const INCIDENT_REVIEWED = 'Revisión del imprevisto registrada.';
@@ -39,6 +46,7 @@ final class Messages
     public const INCIDENT_ALREADY_REVIEWED = 'El imprevisto ya fue revisado.';
     public const INCIDENT_BUDGET_REQUIRED = 'Carga el presupuesto antes de aprobar un imprevisto.';
     public const INCIDENT_PRICE_REQUIRED = 'Ingresa el precio unitario para incorporar el rubro al presupuesto.';
+
     public const PROGRESS_AUTHOR_ONLY = 'Solo la persona autora puede corregir esta planilla.';
     public const PROGRESS_CORRECTION_ONLY_AFTER_RETURN = 'Solo se puede corregir una planilla devuelta.';
     public const PROGRESS_REVIEW_ONLY_PENDING = 'Solo se pueden revisar planillas pendientes de revisión.';

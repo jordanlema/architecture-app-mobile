@@ -17,6 +17,8 @@ import type { CurrentProjectLocationResult } from '@/modules/projects/services/p
 
 interface ProjectFormProps {
   isSaving: boolean;
+  defaultValues?: CreateProjectForm;
+  submitLabel?: string;
   onSubmit: (payload: CreateProjectPayload) => void;
   onCancel: () => void;
   onResolveAddress: (coordinates: Coordinates) => Promise<string | null>;
@@ -60,14 +62,14 @@ const EMPTY_FORM: CreateProjectForm = {
   longitude: null,
 };
 
-export function ProjectForm({ isSaving, onSubmit, onCancel, onResolveAddress, onGetCurrentLocation }: ProjectFormProps) {
+export function ProjectForm({ isSaving, defaultValues, submitLabel = 'Crear proyecto', onSubmit, onCancel, onResolveAddress, onGetCurrentLocation }: ProjectFormProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const [locationMessage, setLocationMessage] = useState<string | null>(null);
   const [isResolvingAddress, setIsResolvingAddress] = useState(false);
   const { control, handleSubmit, setValue } = useForm<CreateProjectForm, unknown, CreateProjectPayload>({
     resolver: zodResolver(createProjectSchema),
-    defaultValues: EMPTY_FORM,
+    defaultValues: defaultValues ?? EMPTY_FORM,
   });
   const latitude = useWatch({ control, name: 'latitude' });
   const longitude = useWatch({ control, name: 'longitude' });
@@ -155,7 +157,7 @@ export function ProjectForm({ isSaving, onSubmit, onCancel, onResolveAddress, on
             accessibilityRole="button"
             style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
           >
-            <Text style={styles.primaryLabel}>Crear proyecto</Text>
+            <Text style={styles.primaryLabel}>{submitLabel}</Text>
           </Pressable>
         </View>
       )}

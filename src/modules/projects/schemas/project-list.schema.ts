@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const projectStatusSchema = z.enum(['in_progress', 'completed']);
+export const projectStatusSchema = z.enum(['in_progress', 'completed', 'archived']);
 
 export const projectListItemSchema = z.object({
   id: z.string().min(1),

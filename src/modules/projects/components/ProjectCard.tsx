@@ -11,39 +11,54 @@ interface ProjectCardProps {
   item: ProjectListItem;
   overview?: ProjectOverview;
   onPress: (id: string) => void;
+  onRestore?: (id: string) => void;
 }
 
-export function ProjectCard({ item, overview, onPress }: ProjectCardProps) {
+export function ProjectCard({ item, overview, onPress, onRestore }: ProjectCardProps) {
   const colors = useThemeColors();
   const styles = useThemedStyles(createStyles);
   const isComplete = item.status === 'completed';
-  const statusLabel = isComplete ? 'Finalizada' : 'En progreso';
+  const isArchived = item.status === 'archived';
+  const statusLabel = isArchived ? 'Archivada' : isComplete ? 'Finalizada' : 'En progreso';
 
   return (
-    <Pressable
-      onPress={() => onPress(item.id)}
-      accessibilityRole="button"
-      accessibilityLabel={`Abrir obra ${item.name}, ${item.location}, ${statusLabel.toLowerCase()}`}
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-    >
-      <View style={styles.heading}>
-        <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
-        <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} tintColor={colors.muted} size={16} />
-      </View>
-      <View style={styles.metadata}>
-        <SymbolView name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }} tintColor={colors.muted} size={14} />
-        <Text style={styles.location} numberOfLines={1}>{item.location}</Text>
-      </View>
-      <View style={[styles.status, isComplete ? styles.completedStatus : styles.activeStatus]}>
-        <Text style={[styles.statusLabel, isComplete ? styles.completedLabel : styles.activeLabel]}>{statusLabel}</Text>
-      </View>
-      {overview && (
-        <ProjectOverviewDetails
-          overview={overview}
-          progressTone={isComplete ? 'complete' : 'active'}
-        />
+    <View style={styles.card}>
+      <Pressable
+        onPress={() => !isArchived && onPress(item.id)}
+        accessibilityRole={isArchived ? undefined : 'button'}
+        accessibilityLabel={isArchived ? undefined : `Abrir obra ${item.name}, ${item.location}, ${statusLabel.toLowerCase()}`}
+        accessibilityState={isArchived ? { disabled: true } : undefined}
+        style={({ pressed }) => [styles.content, pressed && !isArchived && styles.cardPressed]}
+      >
+        <View style={styles.heading}>
+          <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
+          {!isArchived && <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} tintColor={colors.muted} size={16} />}
+        </View>
+        <View style={styles.metadata}>
+          <SymbolView name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }} tintColor={colors.muted} size={14} />
+          <Text style={styles.location} numberOfLines={1}>{item.location}</Text>
+        </View>
+        <View style={[styles.status, isComplete ? styles.completedStatus : styles.activeStatus]}>
+          <Text style={[styles.statusLabel, isComplete ? styles.completedLabel : styles.activeLabel]}>{statusLabel}</Text>
+        </View>
+        {overview && !isArchived && (
+          <ProjectOverviewDetails
+            overview={overview}
+            progressTone={isComplete ? 'complete' : 'active'}
+          />
+        )}
+      </Pressable>
+      {isArchived && onRestore && (
+        <Pressable
+          onPress={() => onRestore(item.id)}
+          accessibilityRole="button"
+          accessibilityLabel={`Restaurar obra ${item.name}`}
+          style={({ pressed }) => [styles.restoreButton, pressed && styles.cardPressed]}
+        >
+          <Text style={styles.restoreLabel}>Restaurar obra</Text>
+        </Pressable>
       )}
-    </Pressable>
+    </View>
   );
 }
 
@@ -57,6 +72,9 @@ function createStyles(colors: ThemeColors) {
       backgroundColor: colors.surface,
       gap: spacing.xs,
     },
+    content: { gap: spacing.xs },
+    restoreButton: { minHeight: 44, justifyContent: 'center', alignItems: 'center', marginTop: spacing.xs, borderRadius: radius.sm, backgroundColor: colors.primarySurface },
+    restoreLabel: { color: colors.primary, fontSize: fontSize.label, fontWeight: '600' },
     cardPressed: {
       opacity: 0.88,
     },
