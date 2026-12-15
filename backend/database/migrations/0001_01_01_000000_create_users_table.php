@@ -25,7 +25,11 @@ return new class extends Migration
             $table->uuid('createdById')->nullable();
             $table->timestampTz('createdAt');
             $table->timestampTz('updatedAt');
+        });
 
+        // La FK autorreferencial se agrega después de crear la tabla
+        // porque PostgreSQL requiere que la tabla exista antes de referenciarla.
+        Schema::table('users', function (Blueprint $table): void {
             $table->foreign('createdById')->references('id')->on('users')->nullOnDelete();
         });
 

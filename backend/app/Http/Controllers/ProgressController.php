@@ -121,6 +121,7 @@ class ProgressController extends Controller
     {
         $user = $request->user();
         $project = \App\Models\Project::whereKey($projectId)
+            ->where('status', '!=', 'archived')
             ->where(fn ($query) => $query->when($user->isArchitect(), fn ($q) => $q->where('ownerId', $user->id))
                 ->when($user->isResident(), fn ($q) => $q->orWhere('residentId', $user->id)))
             ->first();
