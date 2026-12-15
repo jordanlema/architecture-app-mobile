@@ -3,6 +3,7 @@ import { FlatList, StyleSheet } from 'react-native';
 
 import { selectIsArchitect, useSessionStore } from '@/lib/session';
 import { spacing } from '@/lib/theme';
+import { useBudgetFileStore } from '@/modules/budget/store/budget-file.store';
 import { pickBudgetFile } from '@/modules/budget/utils/pick-budget-file';
 import { CategoryProgressCard } from '@/modules/progress/components/CategoryProgressCard';
 import { EmptyBudget } from '@/modules/projects/components/EmptyBudget';
@@ -18,10 +19,14 @@ interface ProjectBudgetTabProps {
 export function ProjectBudgetTab({ projectId, categories, isRefreshing, onRefresh }: ProjectBudgetTabProps) {
   const router = useRouter();
   const isArchitect = useSessionStore(selectIsArchitect);
+  const setPendingFile = useBudgetFileStore((s) => s.setPendingFile);
 
   const loadBudget = async () => {
     const file = await pickBudgetFile();
-    if (file) router.push({ pathname: '/projects/[projectId]/budget', params: { projectId, ...file } });
+    if (!file) return;
+    // El archivo se guarda en el store para evitar que expo-router corrompa la URI al serializarla en la URL.
+    setPendingFile(file);
+    router.push({ pathname: '/projects/[projectId]/budget', params: { projectId } });
   };
 
   return (
