@@ -32,7 +32,7 @@ export function ProgressItemRow({ item, onPress }: ProgressItemRowProps) {
         <Text style={styles.caption}>
           {formatQuantity(item.executedQuantity)} / {formatQuantity(item.plannedQuantity)} {item.unit}
         </Text>
-        <Text style={[styles.caption, isOver && styles.over]}>{formatPercent(item.progressPercent)}</Text>
+        <Text style={[styles.percent, isOver && styles.over]}>{formatPercent(item.progressPercent)}</Text>
       </View>
     </Pressable>
   );
@@ -51,6 +51,7 @@ function createStyles(colors: ThemeColors) {
     title: { fontSize: fontSize.body, fontWeight: '600', color: colors.text},
     figures: { flexDirection: 'row', justifyContent: 'space-between' },
     caption: { color: colors.muted, fontSize: fontSize.caption },
+    percent: { color: colors.text, fontSize: fontSize.caption, fontWeight: '600', fontVariant: ['tabular-nums'] },
     over: { color: colors.danger },
   });
 }

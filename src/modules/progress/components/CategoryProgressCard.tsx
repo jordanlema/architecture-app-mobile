@@ -66,7 +66,7 @@ function createStyles(colors: ThemeColors) {
     header: { minHeight: 48, padding: spacing.md, gap: spacing.sm, backgroundColor: colors.surface },
     titleRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
     name: { flex: 1, fontSize: fontSize.bodyLg, fontWeight: '600', color: colors.text},
-    percent: { fontWeight: '600' },
+    percent: { color: colors.text, fontWeight: '600', fontVariant: ['tabular-nums'] },
     percentGroup: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
     caption: { color: colors.muted, fontSize: fontSize.caption },
     items: { padding: spacing.sm, gap: spacing.sm },
