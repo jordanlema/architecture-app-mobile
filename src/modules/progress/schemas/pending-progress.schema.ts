@@ -20,4 +20,6 @@ export const pendingProgressRowSchema = z.object({
   status: z.enum(['pending', 'failed']),
   error_message: z.string().nullable(),
   created_at: z.number(),
+  attempt_count: z.number().int().nonnegative(),
+  next_attempt_at: z.number().nonnegative(),
 });

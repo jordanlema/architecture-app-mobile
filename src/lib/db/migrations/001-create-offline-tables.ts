@@ -21,7 +21,9 @@ export async function createOfflineTables(db: SQLiteDatabase): Promise<void> {
       photo_uris TEXT NOT NULL,
       status TEXT NOT NULL CHECK (status IN ('pending', 'failed')),
       error_message TEXT,
-      created_at INTEGER NOT NULL
+      created_at INTEGER NOT NULL,
+      attempt_count INTEGER NOT NULL DEFAULT 0,
+      next_attempt_at INTEGER NOT NULL DEFAULT 0
     );
 
     CREATE INDEX idx_progress_outbox_owner ON progress_outbox (owner_id, created_at);

@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { progressKeys } from '@/lib/query/keys/progress.keys';
 import { selectUserId, useSessionStore } from '@/lib/session';
 import type { PendingProgress } from '@/modules/progress/interfaces/pending-progress.interface';
-import { progressOutboxRepository } from '@/modules/progress/repositories/progress-outbox.repository';
 
 // La cola del usuario es una sola lectura; cada pantalla toma de ella lo que necesita con `select`.
 export function usePendingProgress<T = PendingProgress[]>(select?: (entries: PendingProgress[]) => T) {
@@ -11,7 +10,12 @@ export function usePendingProgress<T = PendingProgress[]>(select?: (entries: Pen
 
   return useQuery({
     queryKey: progressKeys.pending(userId),
-    queryFn: () => (userId ? progressOutboxRepository.list(userId) : []),
+    queryFn: async () => {
+      if (!userId) return [];
+      // Import lazy: evita que expo-sqlite se cargue al arrancar el módulo (necesario para Expo Go).
+      const { progressOutboxRepository } = await import('@/modules/progress/repositories/progress-outbox.repository');
+      return progressOutboxRepository.list(userId);
+    },
     select,
     enabled: userId !== null,
     networkMode: 'always',

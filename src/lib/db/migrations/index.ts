@@ -1,11 +1,12 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { createOfflineTables } from '@/lib/db/migrations/001-create-offline-tables';
+import { addOutboxRetryColumns } from '@/lib/db/migrations/002-add-outbox-retry';
 
 type Migration = (db: SQLiteDatabase) => Promise<void>;
 
 // Cada cambio de esquema se agrega al final; PRAGMA user_version guarda cuántas ya corrieron.
-const migrations: Migration[] = [createOfflineTables];
+const migrations: Migration[] = [createOfflineTables, addOutboxRetryColumns];
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase): Promise<void> {
   await db.execAsync('PRAGMA journal_mode = WAL');

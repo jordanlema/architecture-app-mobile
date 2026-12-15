@@ -1,4 +1,3 @@
-import { snapshotRepository } from '@/lib/offline/snapshot.repository';
 import { queryClient } from '@/lib/query/query-client';
 import { deleteStoredSession } from '@/lib/session/session.storage';
 import { useSessionStore } from '@/lib/session/session.store';
@@ -11,5 +10,8 @@ export async function logout(): Promise<void> {
   clear();
   queryClient.clear();
   await deleteStoredSession();
+
+  // Import lazy: evita que expo-sqlite se cargue al arrancar el módulo (necesario para Expo Go).
+  const { snapshotRepository } = await import('@/lib/offline/snapshot.repository');
   await snapshotRepository.clear(session.userId);
 }

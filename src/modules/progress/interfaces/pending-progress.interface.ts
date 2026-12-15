@@ -15,6 +15,8 @@ export interface PendingProgress {
   status: PendingProgressStatus;
   errorMessage: string | null;
   createdAt: number;
+  attemptCount: number;
+  nextAttemptAt: number;
 }
 
 export type NewPendingProgress = Pick<PendingProgress, 'id' | 'projectId' | 'itemLabel' | 'payload' | 'photoUris'>;

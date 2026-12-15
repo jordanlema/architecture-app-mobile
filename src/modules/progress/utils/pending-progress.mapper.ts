@@ -24,6 +24,8 @@ function toPendingProgress(row: unknown): PendingProgress | null {
     status: parsedRow.data.status,
     errorMessage: parsedRow.data.error_message,
     createdAt: parsedRow.data.created_at,
+    attemptCount: parsedRow.data.attempt_count,
+    nextAttemptAt: parsedRow.data.next_attempt_at,
   };
 }
 
